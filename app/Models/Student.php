@@ -10,11 +10,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Storage;
-
+use Laravel\Sanctum\HasApiTokens;
 
 class Student extends Authenticatable
 {
-    use SoftDeletes;
+    use HasApiTokens, SoftDeletes;
     public $table = 'student';
 
     protected $guarded = [];
