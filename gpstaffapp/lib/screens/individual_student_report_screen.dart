@@ -27,6 +27,14 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
   IndividualReportResponse? _reportData;
   String? _error;
 
+  static const Map<String, String> _subjectLabels = {
+    'phy': 'Phy',
+    'che': 'Che',
+    'bot': 'Bot',
+    'zoo': 'Zoo',
+    'bio': 'Bio',
+  };
+
   @override
   void initState() {
     super.initState();
@@ -125,14 +133,12 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved to ${file.path} - ${result.message}')));
         }
       } else if (res.data is String && (res.data as String).isNotEmpty) {
-        // Fallback if dio returns string
         final bytes = (res.data as String).codeUnits;
         final dir = await getTemporaryDirectory();
         final file = File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
         await file.writeAsBytes(bytes, flush: true);
         await OpenFilex.open(file.path);
       } else {
-        // Try bytes from response
         final bytes = res.data;
         if (bytes is List<int>) {
           final dir = await getTemporaryDirectory();
@@ -144,7 +150,6 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
     } on DioException catch (e) {
       String msg = 'PDF download failed';
       if (e.response?.data != null) {
-        // If error is json, try parse
         try {
           if (e.response?.data is List<int>) {
             msg = String.fromCharCodes(e.response?.data as List<int>);
@@ -168,7 +173,7 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
         backgroundColor: AppColors.primary,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(12, 16, 12, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -331,85 +336,185 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
         ),
         const SizedBox(height: 16),
         // Consolidated marks per category
-        ...grouped.entries.map((entry) {
-          final category = entry.key;
-          final rows = entry.value;
-          final catAvg = data.getCategoryAverage(category, rows);
+        ...grouped.entries.map((entry) => _buildCategoryCard(data, entry.key, entry.value)),
+      ],
+    );
+  }
 
-          // Determine visible subjects
-          final showPhy = rows.any((r) => r.phyTot != null);
-          final showChe = rows.any((r) => r.cheTot != null);
-          final showBot = rows.any((r) => r.botTot != null);
-          final showZoo = rows.any((r) => r.zooTot != null);
-          final showBio = rows.any((r) => r.bioTot != null);
-          return Container(
-            margin: const EdgeInsets.only(bottom: 14),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.borderLight)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: const BoxDecoration(color: Color(0xFFF8FAFC), borderRadius: BorderRadius.only(topLeft: Radius.circular(16), topRight: Radius.circular(16))),
-                  child: Text(category.toUpperCase(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary)),
-                ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: DataTable(
-                    headingRowColor: MaterialStateProperty.all(const Color(0xFF334155)),
-                    headingTextStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white),
-                    dataTextStyle: const TextStyle(fontSize: 12, color: AppColors.textPrimary),
-                    columnSpacing: 16,
-                    columns: [
-                      const DataColumn(label: Text('S.No')),
-                      const DataColumn(label: Text('Date')),
-                      const DataColumn(label: Text('Exam')),
-                      if (showPhy) const DataColumn(label: Text('Phy')),
-                      if (showChe) const DataColumn(label: Text('Che')),
-                      if (showBot) const DataColumn(label: Text('Bot')),
-                      if (showZoo) const DataColumn(label: Text('Zoo')),
-                      if (showBio) const DataColumn(label: Text('Bio')),
-                      const DataColumn(label: Text('Total')),
-                    ],
-                    rows: [
-                      ...rows.asMap().entries.map((e) {
-                        final idx = e.key;
-                        final r = e.value;
-                        return DataRow(cells: [
-                          DataCell(Text('${idx + 1}.')),
-                          DataCell(Text(r.formattedDate, style: const TextStyle(fontSize: 11))),
-                          DataCell(SizedBox(width: 140, child: Text(r.subject, style: const TextStyle(fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis))),
-                          if (showPhy) DataCell(Text(r.phyTot?.toString() ?? 'AB', textAlign: TextAlign.center)),
-                          if (showChe) DataCell(Text(r.cheTot?.toString() ?? 'AB', textAlign: TextAlign.center)),
-                          if (showBot) DataCell(Text(r.botTot?.toString() ?? 'AB', textAlign: TextAlign.center)),
-                          if (showZoo) DataCell(Text(r.zooTot?.toString() ?? 'AB', textAlign: TextAlign.center)),
-                          if (showBio) DataCell(Text(r.bioTot?.toString() ?? 'AB', textAlign: TextAlign.center)),
-                          DataCell(Text(r.netTot?.toString() ?? 'AB', style: const TextStyle(fontWeight: FontWeight.bold))),
-                        ]);
-                      }),
-                      DataRow(
-                        color: MaterialStateProperty.all(const Color(0xFFE2E8F0)),
-                        cells: [
-                          const DataCell(Text('Avg', style: TextStyle(fontWeight: FontWeight.bold))),
-                          const DataCell(Text('')),
-                          const DataCell(Text('')),
-                          if (showPhy) DataCell(Text(catAvg['phy']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showChe) DataCell(Text(catAvg['che']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showBot) DataCell(Text(catAvg['bot']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showZoo) DataCell(Text(catAvg['zoo']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showBio) DataCell(Text(catAvg['bio']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          DataCell(Text(catAvg['total']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+  Widget _buildCategoryCard(
+    IndividualReportResponse data,
+    String category,
+    List<IndividualReportRow> rows,
+  ) {
+    // Exact PDF Blade logic: show subject only if r/w/l/tot > 0 in at least one row
+    final visibleSubjects = _subjectLabels.keys
+        .where((key) => rows.any((r) => r.hasSubjectData(key)))
+        .toList();
+    final showSubjectCols = visibleSubjects.length > 1;
+    final avgLabels = data.getCategoryAverageLabels(rows);
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            color: const Color(0xFFF8FAFC),
+            child: Text(
+              category.toUpperCase(),
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              // Calculate responsive min width so fewer columns stretch nicely
+              // and many columns scroll horizontally smoothly
+              final colCount = showSubjectCols ? visibleSubjects.length : 0;
+              final minTableWidth = 34 + 74 + 125 + (colCount * 64) + 72;
+              final tableWidth = constraints.maxWidth > minTableWidth
+                  ? constraints.maxWidth
+                  : minTableWidth.toDouble();
+
+              final columnWidths = <int, TableColumnWidth>{
+                0: const FixedColumnWidth(36), // S.No
+                1: const FixedColumnWidth(76), // Date
+                2: const FlexColumnWidth(2.2), // Exam
+              };
+              int idx = 3;
+              if (showSubjectCols) {
+                for (final _ in visibleSubjects) {
+                  columnWidths[idx++] = const FlexColumnWidth(1.0);
+                }
+              }
+              columnWidths[idx] = const FlexColumnWidth(1.2); // Total
+
+              return SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: SizedBox(
+                  width: tableWidth,
+                  child: Table(
+                    columnWidths: columnWidths,
+                    border: TableBorder(
+                      horizontalInside: BorderSide(color: AppColors.borderLight, width: 0.8),
+                      verticalInside: BorderSide(color: AppColors.borderLight.withOpacity(0.5), width: 0.5),
+                    ),
+                    defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+                    children: [
+                      // Header row
+                      TableRow(
+                        decoration: const BoxDecoration(color: Color(0xFF334155)),
+                        children: [
+                          _headerCell('S.No'),
+                          _headerCell('Date'),
+                          _headerCell('Exam', alignLeft: true),
+                          if (showSubjectCols)
+                            ...visibleSubjects.map((k) => _headerCell(_subjectLabels[k]!)),
+                          _headerCell('Total'),
                         ],
                       ),
+                      // Data rows
+                      ...rows.asMap().entries.map((e) {
+                        final rowIndex = e.key;
+                        final r = e.value;
+                        final bg = rowIndex.isEven ? Colors.white : const Color(0xFFF8FAFC);
+                        return TableRow(
+                          decoration: BoxDecoration(color: bg),
+                          children: [
+                            _dataCell('${rowIndex + 1}.'),
+                            _dataCell(r.formattedDate, fontSize: 10.5),
+                            _dataCell(
+                              r.subject,
+                              alignLeft: true,
+                              fontSize: 10.5,
+                              maxLines: 2,
+                            ),
+                            if (showSubjectCols)
+                              ...visibleSubjects.map((k) => _dataCell(r.getSubjectDisplay(k))),
+                            _dataCell(r.netTot?.toString() ?? 'AB', bold: true),
+                          ],
+                        );
+                      }),
+                      // Average row (PDF logic: avg / max)
+                      if (rows.isNotEmpty)
+                        TableRow(
+                          decoration: const BoxDecoration(color: Color(0xFFE2E8F0)),
+                          children: [
+                            _dataCell('Avg', bold: true, fontSize: 11),
+                            _dataCell(''),
+                            _dataCell(''),
+                            if (showSubjectCols)
+                              ...visibleSubjects.map(
+                                (k) => _dataCell(
+                                  avgLabels[k] ?? '-',
+                                  bold: true,
+                                  fontSize: 10.5,
+                                ),
+                              ),
+                            _dataCell(
+                              avgLabels['total'] ?? '-',
+                              bold: true,
+                              fontSize: 10.5,
+                            ),
+                          ],
+                        ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          );
-        }),
-      ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _headerCell(String text, {bool alignLeft = false}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+      child: Text(
+        text,
+        textAlign: alignLeft ? TextAlign.left : TextAlign.center,
+        style: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
+  Widget _dataCell(
+    String text, {
+    bool alignLeft = false,
+    bool bold = false,
+    double fontSize = 11.5,
+    int maxLines = 1,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+      child: Text(
+        text,
+        textAlign: alignLeft ? TextAlign.left : TextAlign.center,
+        maxLines: maxLines,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: bold ? FontWeight.bold : FontWeight.normal,
+          color: AppColors.textPrimary,
+        ),
+      ),
     );
   }
 
