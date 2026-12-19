@@ -334,6 +334,8 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
         ...grouped.entries.map((entry) {
           final category = entry.key;
           final rows = entry.value;
+          final catAvg = data.getCategoryAverage(category, rows);
+
           // Determine visible subjects
           final showPhy = rows.any((r) => r.phyTot != null);
           final showChe = rows.any((r) => r.cheTot != null);
@@ -392,12 +394,12 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                           const DataCell(Text('Avg', style: TextStyle(fontWeight: FontWeight.bold))),
                           const DataCell(Text('')),
                           const DataCell(Text('')),
-                          if (showPhy) DataCell(Text(data.average['phy']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showChe) DataCell(Text(data.average['che']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showBot) DataCell(Text(data.average['bot']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showZoo) DataCell(Text(data.average['zoo']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          if (showBio) DataCell(Text(data.average['bio']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
-                          DataCell(Text(data.average['total']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+                          if (showPhy) DataCell(Text(catAvg['phy']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+                          if (showChe) DataCell(Text(catAvg['che']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+                          if (showBot) DataCell(Text(catAvg['bot']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+                          if (showZoo) DataCell(Text(catAvg['zoo']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+                          if (showBio) DataCell(Text(catAvg['bio']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
+                          DataCell(Text(catAvg['total']?.toString() ?? '-', style: const TextStyle(fontWeight: FontWeight.bold))),
                         ],
                       ),
                     ],

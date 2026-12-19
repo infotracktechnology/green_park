@@ -2254,6 +2254,19 @@ class ReportController extends Controller
                 return $values->count() > 0 ? round($values->avg()) : 0;
             };
 
+            // 1. Category-wise average (Har table ke neeche yeh use karein)
+            $categoryAverages = $report->groupBy('category')->map(function ($items) use ($avgNonZero) {
+                return [
+                    'phy'   => $avgNonZero($items, 'phy_tot'),
+                    'che'   => $avgNonZero($items, 'che_tot'),
+                    'bot'   => $avgNonZero($items, 'bot_tot'),
+                    'zoo'   => $avgNonZero($items, 'zoo_tot'),
+                    'bio'   => $avgNonZero($items, 'bio_tot'),
+                    'total' => $avgNonZero($items, 'nettot'),
+                ];
+            });
+
+            // 2. Overall average (Agar kahin overall summary dikhani ho)
             $average = [
                 'phy'   => $avgNonZero($report, 'phy_tot'),
                 'che'   => $avgNonZero($report, 'che_tot'),
@@ -2273,6 +2286,7 @@ class ReportController extends Controller
                             'student' => $student,
                             'report' => $report,
                             'average' => $average,
+                            'category_averages' => $categoryAverages,
                             'marks_count' => $marks->count(),
                         ], 200);
                     }
