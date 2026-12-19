@@ -6,7 +6,7 @@ import 'providers/auth_provider.dart';
 import 'providers/announcement_filter_provider.dart';
 import 'theme/app_theme.dart';
 import 'screens/splash_screen.dart';
-import 'screens/login_screen.dart';
+import 'screens/login_screen.dart'; 
 import 'screens/dashboard_screen.dart';
 import 'screens/announcement_list_screen.dart';
 import 'screens/create_announcement_screen.dart';
