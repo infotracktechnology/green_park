@@ -2159,7 +2159,7 @@ class ReportController extends Controller
             ->get();
 
         if ($request->isMethod('post')) {
-            $student = Student::where('student_id', $request->student_id)->first();
+            $student = Student::with('branch')->where('student_id', $request->student_id)->first();
             if (!$student) {
                 if ($isApi) {
                     return response()->json(['status' => false, 'message' => 'Student not found'], 404);

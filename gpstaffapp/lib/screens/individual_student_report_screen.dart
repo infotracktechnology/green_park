@@ -330,7 +330,7 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
               _infoRow('ID', student.studentId),
               _infoRow('Course', student.course ?? '-'),
               _infoRow('Section', student.section ?? '-'),
-              _infoRow('Branch', student.branchName ?? student.campus ?? '-'),
+              _infoRow('Branch',(student.branchName != null && student.branchName!.trim().isNotEmpty) ? student. branchName! : (student.campus != null && student.campus!.trim().isNotEmpty) ? student.campus! : '-',),
             ],
           ),
         ),
