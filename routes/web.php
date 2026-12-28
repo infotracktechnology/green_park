@@ -263,7 +263,7 @@ Route::prefix('admin')->middleware('auth:web')->group(function () {
 // ------------------------------------------------------
 // 3. Student Routes (Authenticated)
 // ------------------------------------------------------
-Route::prefix('student')->middleware('auth:student')->group(function () {
+Route::prefix('student')->middleware(['auth:student','preventCache', 'single.session'])->group(function () {
     Route::controller(StudentController::class)->group(function () {
         Route::get('dashboard', 'dashboard')->name('studentdashboard');
         Route::get('profile', 'profile')->name('student.profile');

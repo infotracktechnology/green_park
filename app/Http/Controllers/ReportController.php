@@ -17,7 +17,7 @@ class ReportController extends Controller
         $type = $request->query('type');
         $test_name = $request->test_name ?? 0;
         $branch = auth()->user()->branch;
-        
+
         if ($type === 'overall') {
             $section = $request->section;
             $answers = DB::table('exam_answer')
@@ -2159,7 +2159,7 @@ class ReportController extends Controller
             ->get();
 
         if ($request->isMethod('post')) {
-            $student = Student::where('student_id', $request->student_id)->first();
+            $student = Student::with('branch')->where('student_id', $request->student_id)->first();
             if (!$student) {
                 if ($isApi) {
                     return response()->json(['status' => false, 'message' => 'Student not found'], 404);
@@ -2248,13 +2248,32 @@ class ReportController extends Controller
 
                 $report->push((object) $data);
             }
+
+            $avgNonZero = function ($collection, $field) {
+                $values = $collection->pluck($field)->filter(fn($v) => $v !== null && (float) $v > 0);
+                return $values->count() > 0 ? round($values->avg()) : 0;
+            };
+
+            // 1. Category-wise average (Har table ke neeche yeh use karein)
+            $categoryAverages = $report->groupBy('category')->map(function ($items) use ($avgNonZero) {
+                return [
+                    'phy'   => $avgNonZero($items, 'phy_tot'),
+                    'che'   => $avgNonZero($items, 'che_tot'),
+                    'bot'   => $avgNonZero($items, 'bot_tot'),
+                    'zoo'   => $avgNonZero($items, 'zoo_tot'),
+                    'bio'   => $avgNonZero($items, 'bio_tot'),
+                    'total' => $avgNonZero($items, 'nettot'),
+                ];
+            });
+
+            // 2. Overall average (Agar kahin overall summary dikhani ho)
             $average = [
-                'phy'   => round($marks->avg('phy_tot')),
-                'che'   => round($marks->avg('che_tot')),
-                'bot'   => round($marks->avg('bot_tot')),
-                'zoo'   => round($marks->avg('zoo_tot')),
-                'bio'   => round($marks->avg('bio_tot')),
-                'total' => round($marks->avg('nettot')),
+                'phy'   => $avgNonZero($report, 'phy_tot'),
+                'che'   => $avgNonZero($report, 'che_tot'),
+                'bot'   => $avgNonZero($report, 'bot_tot'),
+                'zoo'   => $avgNonZero($report, 'zoo_tot'),
+                'bio'   => $avgNonZero($report, 'bio_tot'),
+                'total' => $avgNonZero($report, 'nettot'),
             ];
 
             if ($isApi) {
@@ -2267,6 +2286,7 @@ class ReportController extends Controller
                             'student' => $student,
                             'report' => $report,
                             'average' => $average,
+                            'category_averages' => $categoryAverages,
                             'marks_count' => $marks->count(),
                         ], 200);
                     }
