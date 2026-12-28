@@ -57,7 +57,7 @@
     </tr>
   </table>
 
-  {{-- <h3>SEC: {{ $section }}</h3> --}}
+  <h5>SEC: {{ $section }}</h5>
   <table class="table">
     <tr>
       <th>S.No</th>
