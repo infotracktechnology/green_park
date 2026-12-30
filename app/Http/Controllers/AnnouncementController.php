@@ -21,36 +21,19 @@ class AnnouncementController extends Controller
     public function index(Request $request)
     {
         $announcements = Announcement::where('academic_year', $this->academic_year)
-            ->when(auth()->user()->branch, fn($q) => $q->where('branch', 'like', '%' . auth()->user()->branch . '%'))->when($request->coaching_type, fn($q) => $q->where('coaching_type', 'like', '%' . $request->coaching_type . '%'))->latest()->get();
+            ->when(auth()->user()->branch, fn($q) => $q->where('branch', 'like', '%' . auth()->user()->branch . '%'))
+            ->when($request->coaching_type, fn($q) => $q->where('coaching_type', 'like', '%' . $request->coaching_type . '%'))
+            ->latest()->get();
 
         if ($request->wantsJson()) {
-            $ids = $announcements->pluck('id')->map(fn($id) => (int) $id)->all();
-            $seenCounts = [];
+            $seenCounts = StudentLog::where('student_log.module', 'Announcements')
+                ->join('student', 'student.student_id', '=', 'student_log.student_id')
+                ->selectRaw("CAST(TRIM(SUBSTRING_INDEX(student_log.action, '-', -1)) AS UNSIGNED) as ref_id, COUNT(*) as total")
+                ->groupBy('ref_id')
+                ->having('ref_id', '>', 0)
+                ->pluck('total', 'ref_id');
 
-            foreach (array_chunk($ids, 100) as $chunk) {
-                $selects = [];
-                $bindings = [];
-                foreach ($chunk as $id) {
-                    $alias = 'c_' . $id;
-                    $selects[] = "SUM(CASE WHEN student_log.action LIKE ? THEN 1 ELSE 0 END) as {$alias}";
-                    $bindings[] = '%' . $id . '%';
-                }
-
-                $row = StudentLog::where('student_log.module', 'Announcements')
-                    ->join('student', 'student.student_id', '=', 'student_log.student_id')
-                    ->selectRaw(implode(', ', $selects), $bindings)
-                    ->first();
-
-                foreach ($chunk as $id) {
-                    $alias = 'c_' . $id;
-                    $seenCounts[$id] = (int) ($row->$alias ?? 0);
-                }
-            }
-
-            $announcements->transform(function ($announcement) use ($seenCounts) {
-                $announcement->seen_count = $seenCounts[$announcement->id] ?? 0;
-                return $announcement;
-            });
+            $announcements->each(fn($a) => $a->seen_count = (int) ($seenCounts[$a->id] ?? 0));
 
             return response()->json(['status' => true, 'announcements' => $announcements], 200);
         }
