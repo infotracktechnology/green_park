@@ -24,10 +24,8 @@ class ChairmanReportModel {
       testName: json['test_name']?.toString(),
       allOffline: json['all_offline'] == true,
       totalMarks: (json['total_marks'] as num?)?.toInt() ?? 0,
-      subjects: (json['subjects'] as List?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          [],
+      subjects:
+          (json['subjects'] as List?)?.map((e) => e.toString()).toList() ?? [],
       results: (json['results'] as List?)
               ?.map((e) => ChairmanStudentResultModel.fromJson(
                   e as Map<String, dynamic>))

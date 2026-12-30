@@ -658,16 +658,16 @@ class _AchievementListScreenState extends State<AchievementListScreen> {
                                                 'None') ...[
                                               const SizedBox(width: 6),
                                               Container(
-                                                  padding:
-                                                      const EdgeInsets.symmetric(
-                                                          horizontal: 6,
-                                                          vertical: 2),
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 6,
+                                                      vertical: 2),
                                                   decoration: BoxDecoration(
-                                                      color:
-                                                          const Color(0xFFF1F5F9),
+                                                      color: const Color(
+                                                          0xFFF1F5F9),
                                                       borderRadius:
-                                                          BorderRadius.circular(
-                                                              6)),
+                                                          BorderRadius
+                                                              .circular(6)),
                                                   child: Text(
                                                       item.fileCategoryDisplay,
                                                       style: const TextStyle(

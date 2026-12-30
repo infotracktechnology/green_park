@@ -117,16 +117,16 @@ class _StudentListScreenState extends State<StudentListScreen> {
 
         if (data is Map && data['data'] is List) {
           loadedList = (data['data'] as List)
-              .map((e) =>
-                  StudentDetailModel.fromJson(e is Map<String, dynamic> ? e : {}))
+              .map((e) => StudentDetailModel.fromJson(
+                  e is Map<String, dynamic> ? e : {}))
               .toList();
           _currentPage = data['current_page'] ?? page;
           _lastPage = data['last_page'] ?? page;
           _totalStudents = data['total'] ?? loadedList.length;
         } else if (data is List) {
           loadedList = data
-              .map((e) =>
-                  StudentDetailModel.fromJson(e is Map<String, dynamic> ? e : {}))
+              .map((e) => StudentDetailModel.fromJson(
+                  e is Map<String, dynamic> ? e : {}))
               .toList();
           _currentPage = 1;
           _lastPage = 1;
@@ -247,11 +247,12 @@ class _StudentListScreenState extends State<StudentListScreen> {
     List<String> coachingTypes,
     List<String> sections,
   ) {
-    final hasActiveFilters = (_selectedBranchId != null && _selectedBranchId!.isNotEmpty) ||
-        _selectedCourse.isNotEmpty ||
-        _selectedCoachingType.isNotEmpty ||
-        _selectedSection.isNotEmpty ||
-        _searchController.text.isNotEmpty;
+    final hasActiveFilters =
+        (_selectedBranchId != null && _selectedBranchId!.isNotEmpty) ||
+            _selectedCourse.isNotEmpty ||
+            _selectedCoachingType.isNotEmpty ||
+            _selectedSection.isNotEmpty ||
+            _searchController.text.isNotEmpty;
 
     return Container(
       decoration: const BoxDecoration(
@@ -283,8 +284,10 @@ class _StudentListScreenState extends State<StudentListScreen> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: 'Search Name, ID, Username, Phone, Section...',
-                hintStyle: const TextStyle(fontSize: 12, color: AppColors.textMuted),
-                prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.primary),
+                hintStyle:
+                    const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                prefixIcon: const Icon(Icons.search,
+                    size: 18, color: AppColors.primary),
                 suffixIcon: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -321,10 +324,12 @@ class _StudentListScreenState extends State<StudentListScreen> {
                     value: _selectedBranchId,
                     hint: 'Campus',
                     items: [
-                      const DropdownMenuItem(value: '', child: Text('All Campus')),
+                      const DropdownMenuItem(
+                          value: '', child: Text('All Campus')),
                       ...branches.map((b) => DropdownMenuItem(
                             value: b.id.toString(),
-                            child: Text(b.name, overflow: TextOverflow.ellipsis),
+                            child:
+                                Text(b.name, overflow: TextOverflow.ellipsis),
                           )),
                     ],
                     onChanged: (val) {
@@ -342,7 +347,8 @@ class _StudentListScreenState extends State<StudentListScreen> {
                   value: _selectedCourse,
                   hint: 'Course',
                   items: [
-                    const DropdownMenuItem(value: '', child: Text('All Course')),
+                    const DropdownMenuItem(
+                        value: '', child: Text('All Course')),
                     ...courses.map((c) => DropdownMenuItem(
                           value: c,
                           child: Text(c, overflow: TextOverflow.ellipsis),
@@ -387,7 +393,8 @@ class _StudentListScreenState extends State<StudentListScreen> {
                   value: _selectedSection,
                   hint: 'Section',
                   items: [
-                    const DropdownMenuItem(value: '', child: Text('All Section')),
+                    const DropdownMenuItem(
+                        value: '', child: Text('All Section')),
                     ...sections.map((s) => DropdownMenuItem(
                           value: s,
                           child: Text(s, overflow: TextOverflow.ellipsis),
@@ -418,7 +425,8 @@ class _StudentListScreenState extends State<StudentListScreen> {
                   _fetchStudents(page: 1);
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(12),
@@ -691,7 +699,8 @@ class _StudentListScreenState extends State<StudentListScreen> {
                   _buildTag('Batch: ${s.batch}', AppColors.textSecondary),
                 if (s.gender != null && s.gender!.isNotEmpty)
                   _buildTag(s.gender!, Colors.indigo),
-                if (s.hostelDayscholar != null && s.hostelDayscholar!.isNotEmpty)
+                if (s.hostelDayscholar != null &&
+                    s.hostelDayscholar!.isNotEmpty)
                   _buildTag(s.hostelDayscholar!, Colors.brown),
               ],
             ),

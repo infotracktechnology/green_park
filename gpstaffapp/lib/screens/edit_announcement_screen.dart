@@ -237,10 +237,13 @@ class _EditAnnouncementScreenState extends State<EditAnnouncementScreen> {
       if (filters.usertype == 'INDIVIDUAL') {
         formData.fields.add(MapEntry('students', filters.student));
       } else {
-        formData.fields.add(MapEntry('gender', filters.gender.isNotEmpty ? filters.gender : 'All'));
+        formData.fields.add(MapEntry(
+            'gender', filters.gender.isNotEmpty ? filters.gender : 'All'));
         final secVal = filters.sections.isNotEmpty
             ? filters.sections.join(',')
-            : (filters.sectionOptions.isNotEmpty ? filters.sectionOptions.join(',') : 'All');
+            : (filters.sectionOptions.isNotEmpty
+                ? filters.sectionOptions.join(',')
+                : 'All');
         formData.fields.add(MapEntry('section', secVal));
       }
 

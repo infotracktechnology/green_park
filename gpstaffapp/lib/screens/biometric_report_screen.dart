@@ -49,7 +49,8 @@ class _BiometricReportScreenState extends State<BiometricReportScreen> {
         _branches = filterProvider.master?.branches ?? [];
         if (_branches.isNotEmpty) {
           if (currentBranch != null &&
-              _branches.any((b) => b.id.toString() == currentBranch.toString())) {
+              _branches
+                  .any((b) => b.id.toString() == currentBranch.toString())) {
             _selectedBranchId = currentBranch.toString();
           } else {
             _selectedBranchId = _branches.first.id.toString();
@@ -847,8 +848,8 @@ class _BiometricReportScreenState extends State<BiometricReportScreen> {
               children: [
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 6, horizontal: 10),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
                     decoration: BoxDecoration(
                       color: isSession1Present
                           ? AppColors.success.withOpacity(0.08)
@@ -896,8 +897,8 @@ class _BiometricReportScreenState extends State<BiometricReportScreen> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 6, horizontal: 10),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
                     decoration: BoxDecoration(
                       color: isSession2Present
                           ? AppColors.success.withOpacity(0.08)

@@ -163,7 +163,8 @@ class _CreateAchievementScreenState extends State<CreateAchievementScreen> {
       if (filters.usertype == 'INDIVIDUAL') {
         formData.fields.add(MapEntry('students', filters.student));
       } else {
-        formData.fields.add(MapEntry('gender', filters.gender.isNotEmpty ? filters.gender : 'All'));
+        formData.fields.add(MapEntry(
+            'gender', filters.gender.isNotEmpty ? filters.gender : 'All'));
         formData.fields.add(MapEntry('section', filters.section));
       }
       formData.fields.add(MapEntry('content', _contentController.text.trim()));
@@ -699,7 +700,8 @@ class _CreateAchievementScreenState extends State<CreateAchievementScreen> {
                                 focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(16),
                                     borderSide: const BorderSide(
-                                        color: AppColors.primary, width: 1.5)))),
+                                        color: AppColors.primary,
+                                        width: 1.5)))),
                         const SizedBox(height: 16),
                         const Text('FILE CATEGORIES *',
                             style: TextStyle(
@@ -970,10 +972,9 @@ class _CreateAchievementScreenState extends State<CreateAchievementScreen> {
                                                     : 'Select PDF file',
                                                 style: TextStyle(
                                                     fontSize: 13,
-                                                    fontWeight:
-                                                        _pdfFile != null
-                                                            ? FontWeight.bold
-                                                            : FontWeight.normal,
+                                                    fontWeight: _pdfFile != null
+                                                        ? FontWeight.bold
+                                                        : FontWeight.normal,
                                                     color: _pdfFile != null
                                                         ? AppColors.textPrimary
                                                         : AppColors.textMuted),

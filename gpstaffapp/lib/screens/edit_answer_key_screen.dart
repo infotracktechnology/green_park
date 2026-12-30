@@ -199,7 +199,8 @@ class _EditAnswerKeyScreenState extends State<EditAnswerKeyScreen> {
       if (filters.usertype == 'INDIVIDUAL') {
         formData.fields.add(MapEntry('students', filters.student));
       } else {
-        formData.fields.add(MapEntry('gender', filters.gender.isNotEmpty ? filters.gender : 'All'));
+        formData.fields.add(MapEntry(
+            'gender', filters.gender.isNotEmpty ? filters.gender : 'All'));
         formData.fields.add(MapEntry('section', filters.section));
       }
       formData.fields.add(MapEntry('title', title));

@@ -563,9 +563,7 @@ class _IndividualBiometricScreenState extends State<IndividualBiometricScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: log.isToday
-              ? AppColors.primary
-              : AppColors.borderLight,
+          color: log.isToday ? AppColors.primary : AppColors.borderLight,
           width: log.isToday ? 1.5 : 1.0,
         ),
         boxShadow: [
@@ -584,9 +582,7 @@ class _IndividualBiometricScreenState extends State<IndividualBiometricScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: log.isToday
-                    ? AppColors.primary
-                    : AppColors.background,
+                color: log.isToday ? AppColors.primary : AppColors.background,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(

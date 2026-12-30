@@ -22,9 +22,8 @@ class ChairmanReportPdfService {
     final subjectCount = subjects.length;
 
     // Determine page orientation matching dump_report.blade.php
-    final pageFormat = subjectCount <= 1
-        ? PdfPageFormat.a4
-        : PdfPageFormat.a4.landscape;
+    final pageFormat =
+        subjectCount <= 1 ? PdfPageFormat.a4 : PdfPageFormat.a4.landscape;
 
     // Check if campus should be hidden (when all students belong to online/test batch)
     final hideCampus = students.isNotEmpty &&
@@ -233,7 +232,8 @@ class ChairmanReportPdfService {
     pw.Widget headerCell(String text, {double verticalPadding = 6}) {
       return pw.Container(
         color: _headerBgColor,
-        padding: pw.EdgeInsets.symmetric(horizontal: 2, vertical: verticalPadding),
+        padding:
+            pw.EdgeInsets.symmetric(horizontal: 2, vertical: verticalPadding),
         alignment: pw.Alignment.center,
         child: pw.Text(
           text,
@@ -294,9 +294,11 @@ class ChairmanReportPdfService {
         child: pw.Column(
           mainAxisAlignment: pw.MainAxisAlignment.center,
           children: [
-            pw.Text('TOTAL', style: headerStyle, textAlign: pw.TextAlign.center),
+            pw.Text('TOTAL',
+                style: headerStyle, textAlign: pw.TextAlign.center),
             if (totalMarks > 0)
-              pw.Text('$totalMarks', style: headerStyle, textAlign: pw.TextAlign.center),
+              pw.Text('$totalMarks',
+                  style: headerStyle, textAlign: pw.TextAlign.center),
           ],
         ),
       ),
@@ -308,7 +310,8 @@ class ChairmanReportPdfService {
     );
   }
 
-  static pw.Widget _buildSubHeaderItem(String label, pw.TextStyle style, {bool isLast = false}) {
+  static pw.Widget _buildSubHeaderItem(String label, pw.TextStyle style,
+      {bool isLast = false}) {
     return pw.Expanded(
       child: pw.Container(
         alignment: pw.Alignment.center,
@@ -335,9 +338,8 @@ class ChairmanReportPdfService {
   }) {
     final cells = <pw.Widget>[];
 
-    final modeOrBatch = allOffline
-        ? (student.batch ?? '')
-        : (student.stmode ?? '');
+    final modeOrBatch =
+        allOffline ? (student.batch ?? '') : (student.stmode ?? '');
     final isOmr = modeOrBatch.trim().toUpperCase() == 'OMR';
 
     String genderDisplay = '';
@@ -354,7 +356,8 @@ class ChairmanReportPdfService {
       String text, {
       pw.Alignment alignment = pw.Alignment.center,
       PdfColor? bgColor,
-      pw.EdgeInsets padding = const pw.EdgeInsets.symmetric(horizontal: 2, vertical: 2.5),
+      pw.EdgeInsets padding =
+          const pw.EdgeInsets.symmetric(horizontal: 2, vertical: 2.5),
     }) {
       return pw.Container(
         color: bgColor,

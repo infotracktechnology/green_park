@@ -479,10 +479,13 @@ class _AdminDashboardOverviewScreenState
                 spacing: 6,
                 runSpacing: 4,
                 children: [
-                  _buildPill('Offline: ${branch.offline}', Colors.blue.shade700),
+                  _buildPill(
+                      'Offline: ${branch.offline}', Colors.blue.shade700),
                   _buildPill('Online: ${branch.online}', Colors.pink.shade600),
-                  _buildPill('Present: ${branch.present}', Colors.green.shade700),
-                  _buildPill('Absent: ${branch.absent}', Colors.orange.shade800),
+                  _buildPill(
+                      'Present: ${branch.present}', Colors.green.shade700),
+                  _buildPill(
+                      'Absent: ${branch.absent}', Colors.orange.shade800),
                 ],
               ),
             ),
@@ -632,7 +635,8 @@ class _AdminDashboardOverviewScreenState
                 children: [
                   _buildPill('Boys: ${course.boys}', Colors.blue.shade700),
                   _buildPill('Girls: ${course.girls}', Colors.pink.shade600),
-                  _buildPill('Offline: ${course.offline}', Colors.teal.shade700),
+                  _buildPill(
+                      'Offline: ${course.offline}', Colors.teal.shade700),
                   _buildPill('Online: ${course.online}', Colors.amber.shade800),
                 ],
               ),
@@ -745,8 +749,7 @@ class _AdminDashboardOverviewScreenState
           child: Row(
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(8),
@@ -823,8 +826,7 @@ class _AdminDashboardOverviewScreenState
               _buildMiniBadge('Girls: ${b.girls}', Colors.pink),
               const SizedBox(width: 8),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
@@ -871,8 +873,7 @@ class _AdminDashboardOverviewScreenState
             children: [
               const Row(
                 children: [
-                  Icon(Icons.devices_outlined,
-                      size: 20, color: Colors.indigo),
+                  Icon(Icons.devices_outlined, size: 20, color: Colors.indigo),
                   SizedBox(width: 8),
                   Text(
                     'Student Login Details (Today)',
@@ -885,8 +886,7 @@ class _AdminDashboardOverviewScreenState
                 ],
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: Colors.indigo.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),

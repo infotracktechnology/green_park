@@ -22,17 +22,19 @@ class IndividualStudentModel {
   });
 
   factory IndividualStudentModel.fromJson(Map<String, dynamic> json) {
-  String? branchName;
-  if (json['branch'] is Map) {
-    final val = json['branch']['name'] ?? json['branch']['branch_name'];
-    if (val != null && val.toString().trim().isNotEmpty) {
-      branchName = val.toString();
+    String? branchName;
+    if (json['branch'] is Map) {
+      final val = json['branch']['name'] ?? json['branch']['branch_name'];
+      if (val != null && val.toString().trim().isNotEmpty) {
+        branchName = val.toString();
+      }
+    } else if (json['branch_name'] != null &&
+        json['branch_name'].toString().trim().isNotEmpty) {
+      branchName = json['branch_name'].toString();
+    } else if (json['campus_name'] != null &&
+        json['campus_name'].toString().trim().isNotEmpty) {
+      branchName = json['campus_name'].toString();
     }
-  } else if (json['branch_name'] != null && json['branch_name'].toString().trim().isNotEmpty) {
-    branchName = json['branch_name'].toString();
-  } else if (json['campus_name'] != null && json['campus_name'].toString().trim().isNotEmpty) {
-    branchName = json['campus_name'].toString();
-  }
     return IndividualStudentModel(
       studentId: (json['student_id'] ?? '').toString(),
       studentName: (json['student_name'] ?? '').toString(),
@@ -97,7 +99,9 @@ class IndividualReportRow {
     if (v == null) return 0;
     if (v is int) return v;
     if (v is double) return v.round();
-    return int.tryParse(v.toString()) ?? double.tryParse(v.toString())?.round() ?? 0;
+    return int.tryParse(v.toString()) ??
+        double.tryParse(v.toString())?.round() ??
+        0;
   }
 
   static double _toDouble(dynamic v) {
@@ -344,7 +348,9 @@ class IndividualReportResponse {
       'bot': avgWithMax('bot'),
       'zoo': avgWithMax('zoo'),
       'bio': avgWithMax('bio'),
-      'total': (avgTotal > 0 && totalMax > 0) ? '$avgTotal / $totalMax' : '$avgTotal',
+      'total': (avgTotal > 0 && totalMax > 0)
+          ? '$avgTotal / $totalMax'
+          : '$avgTotal',
     };
   }
 }

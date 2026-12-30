@@ -46,8 +46,8 @@ class DashboardOverviewModel {
               .toList() ??
           [],
       batchWise: (json['batch_wise'] as List?)
-              ?.map((e) =>
-                  BatchStrengthModel.fromJson(e as Map<String, dynamic>))
+              ?.map(
+                  (e) => BatchStrengthModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
     );
@@ -168,8 +168,8 @@ class BranchStrengthModel {
       loginIos: (json['login_ios'] as num?)?.toInt() ?? 0,
       loginTotal: (json['login_total'] as num?)?.toInt() ?? 0,
       sections: (json['sections'] as List?)
-              ?.map((e) =>
-                  BranchSectionStrengthModel.fromJson(e as Map<String, dynamic>))
+              ?.map((e) => BranchSectionStrengthModel.fromJson(
+                  e as Map<String, dynamic>))
               .toList() ??
           [],
     );

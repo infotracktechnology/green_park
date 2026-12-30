@@ -419,7 +419,8 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
               onTap: () => _makeCall(p.mobNo),
               borderRadius: BorderRadius.circular(10),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 child: Row(
                   children: [
                     const Icon(Icons.phone_outlined,

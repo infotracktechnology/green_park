@@ -82,8 +82,7 @@ class IndividualBiometricSummary {
     return IndividualBiometricSummary(
       month: json['month']?.toString() ?? '',
       monthKey: json['month_key']?.toString() ?? '',
-      totalDaysEvaluated:
-          (json['total_days_evaluated'] as num?)?.toInt() ?? 0,
+      totalDaysEvaluated: (json['total_days_evaluated'] as num?)?.toInt() ?? 0,
       presentDays: (json['present_days'] as num?)?.toInt() ?? 0,
       halfDays: (json['half_days'] as num?)?.toInt() ?? 0,
       absentDays: (json['absent_days'] as num?)?.toInt() ?? 0,

@@ -104,7 +104,10 @@ class AuthProvider with ChangeNotifier {
           await prefs.setString('@user', jsonEncode(updatedUserMap));
           notifyListeners();
         }
-        return {'success': true, 'message': data['message'] ?? 'Branch switched'};
+        return {
+          'success': true,
+          'message': data['message'] ?? 'Branch switched'
+        };
       }
 
       return {

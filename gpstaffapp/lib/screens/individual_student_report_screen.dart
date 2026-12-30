@@ -12,10 +12,12 @@ class IndividualStudentReportScreen extends StatefulWidget {
   const IndividualStudentReportScreen({super.key});
 
   @override
-  State<IndividualStudentReportScreen> createState() => _IndividualStudentReportScreenState();
+  State<IndividualStudentReportScreen> createState() =>
+      _IndividualStudentReportScreenState();
 }
 
-class _IndividualStudentReportScreenState extends State<IndividualStudentReportScreen> {
+class _IndividualStudentReportScreenState
+    extends State<IndividualStudentReportScreen> {
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
 
@@ -52,13 +54,15 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
     setState(() => _searching = true);
     try {
       final dio = ApiClient().dio;
-      final res = await dio.get('/admin/individual_student_report', queryParameters: {
+      final res =
+          await dio.get('/admin/individual_student_report', queryParameters: {
         if (query.isNotEmpty) 'search': query,
         'limit': 30,
       });
       if (res.data != null && res.data['status'] == true) {
         final list = res.data['students'] as List? ?? [];
-        setState(() => _students = list.map((e) => Map<String, dynamic>.from(e as Map)).toList());
+        setState(() => _students =
+            list.map((e) => Map<String, dynamic>.from(e as Map)).toList());
       }
     } catch (e) {
       debugPrint('fetch students error $e');
@@ -76,7 +80,8 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
 
   Future<void> _viewReport() async {
     if (_selectedStudent == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please select a student')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please select a student')));
       return;
     }
     setState(() {
@@ -91,9 +96,11 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
         'preview': '1',
       });
       if (res.data != null && res.data['status'] == true) {
-        setState(() => _reportData = IndividualReportResponse.fromJson(res.data));
+        setState(
+            () => _reportData = IndividualReportResponse.fromJson(res.data));
       } else {
-        setState(() => _error = res.data?['message'] ?? 'Failed to load report');
+        setState(
+            () => _error = res.data?['message'] ?? 'Failed to load report');
       }
     } on DioException catch (e) {
       String msg = 'Failed to load report';
@@ -110,7 +117,8 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
 
   Future<void> _downloadPdf() async {
     if (_selectedStudent == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please select a student')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please select a student')));
       return;
     }
     setState(() => _downloadingPdf = true);
@@ -123,26 +131,32 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
         options: Options(responseType: ResponseType.bytes),
       );
       if (res.data != null && res.data is List<int> || res.data is List) {
-        final bytes = res.data is List<int> ? res.data as List<int> : (res.data as List).cast<int>();
+        final bytes = res.data is List<int>
+            ? res.data as List<int>
+            : (res.data as List).cast<int>();
         if (bytes.isEmpty) throw Exception('Empty PDF');
         final dir = await getTemporaryDirectory();
-        final file = File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
+        final file =
+            File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
         await file.writeAsBytes(bytes, flush: true);
         final result = await OpenFilex.open(file.path);
         if (result.type != ResultType.done && mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved to ${file.path} - ${result.message}')));
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text('Saved to ${file.path} - ${result.message}')));
         }
       } else if (res.data is String && (res.data as String).isNotEmpty) {
         final bytes = (res.data as String).codeUnits;
         final dir = await getTemporaryDirectory();
-        final file = File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
+        final file =
+            File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
         await file.writeAsBytes(bytes, flush: true);
         await OpenFilex.open(file.path);
       } else {
         final bytes = res.data;
         if (bytes is List<int>) {
           final dir = await getTemporaryDirectory();
-          final file = File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
+          final file =
+              File('${dir.path}/${studentId}_IndividualStudentReport.pdf');
           await file.writeAsBytes(bytes, flush: true);
           await OpenFilex.open(file.path);
         }
@@ -156,9 +170,13 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
           }
         } catch (_) {}
       }
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg), backgroundColor: AppColors.error));
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(msg), backgroundColor: AppColors.error));
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e'), backgroundColor: AppColors.error));
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text('Error: $e'), backgroundColor: AppColors.error));
     } finally {
       if (mounted) setState(() => _downloadingPdf = false);
     }
@@ -187,13 +205,18 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                   child: ElevatedButton.icon(
                     onPressed: _loadingReport ? null : _viewReport,
                     icon: _loadingReport
-                        ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.visibility_outlined, size: 18),
                     label: const Text('View Report'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       padding: const EdgeInsets.symmetric(vertical: 13),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
                     ),
                   ),
                 ),
@@ -202,13 +225,18 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                   child: ElevatedButton.icon(
                     onPressed: _downloadingPdf ? null : _downloadPdf,
                     icon: _downloadingPdf
-                        ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white))
                         : const Icon(Icons.picture_as_pdf_outlined, size: 18),
                     label: const Text('Download PDF'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.fanta,
                       padding: const EdgeInsets.symmetric(vertical: 13),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14)),
                     ),
                   ),
                 ),
@@ -218,11 +246,27 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
             if (_error != null)
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: AppColors.error.withOpacity(0.1), borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.error.withOpacity(0.3))),
-                child: Row(children: [const Icon(Icons.error_outline, color: AppColors.error, size: 18), const SizedBox(width: 8), Expanded(child: Text(_error!, style: const TextStyle(color: AppColors.error, fontSize: 12)))]),
+                decoration: BoxDecoration(
+                    color: AppColors.error.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                    border:
+                        Border.all(color: AppColors.error.withOpacity(0.3))),
+                child: Row(children: [
+                  const Icon(Icons.error_outline,
+                      color: AppColors.error, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(
+                      child: Text(_error!,
+                          style: const TextStyle(
+                              color: AppColors.error, fontSize: 12)))
+                ]),
               ),
             if (_loadingReport)
-              const Padding(padding: EdgeInsets.all(32), child: Center(child: CircularProgressIndicator(color: AppColors.primary))),
+              const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(
+                      child:
+                          CircularProgressIndicator(color: AppColors.primary))),
             if (_reportData != null) _buildReportView(),
           ],
         ),
@@ -233,55 +277,127 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
   Widget _buildSearchCard() {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.borderLight), boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.02), blurRadius: 8, offset: const Offset(0, 2))]),
+      decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.borderLight),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withOpacity(0.02),
+                blurRadius: 8,
+                offset: const Offset(0, 2))
+          ]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('SELECT STUDENT', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.textSecondary, letterSpacing: 0.5)),
+          const Text('SELECT STUDENT',
+              style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textSecondary,
+                  letterSpacing: 0.5)),
           const SizedBox(height: 10),
           TextField(
             controller: _searchController,
             onChanged: _onSearchChanged,
             decoration: InputDecoration(
               hintText: 'Search by ID or Name...',
-              prefixIcon: const Icon(Icons.search, size: 18, color: AppColors.textSecondary),
-              suffixIcon: _searching ? const Padding(padding: EdgeInsets.all(12), child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))) : (_searchController.text.isNotEmpty ? IconButton(icon: const Icon(Icons.clear, size: 16), onPressed: () { _searchController.clear(); _fetchStudents(''); }) : null),
+              prefixIcon: const Icon(Icons.search,
+                  size: 18, color: AppColors.textSecondary),
+              suffixIcon: _searching
+                  ? const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2)))
+                  : (_searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear, size: 16),
+                          onPressed: () {
+                            _searchController.clear();
+                            _fetchStudents('');
+                          })
+                      : null),
               filled: true,
               fillColor: AppColors.background,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: AppColors.border)),
             ),
           ),
           const SizedBox(height: 12),
           if (_students.isEmpty && !_searching)
-            const Text('No students found', style: TextStyle(fontSize: 12, color: AppColors.textMuted))
+            const Text('No students found',
+                style: TextStyle(fontSize: 12, color: AppColors.textMuted))
           else
             Container(
               constraints: const BoxConstraints(maxHeight: 220),
-              decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.borderLight)),
+              decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.borderLight)),
               child: ListView.separated(
                 shrinkWrap: true,
                 itemCount: _students.length,
-                separatorBuilder: (_, __) => const Divider(height: 1, color: AppColors.borderLight),
+                separatorBuilder: (_, __) =>
+                    const Divider(height: 1, color: AppColors.borderLight),
                 itemBuilder: (ctx, i) {
                   final s = _students[i];
-                  final isSelected = _selectedStudent != null && _selectedStudent!['student_id'].toString() == s['student_id'].toString();
+                  final isSelected = _selectedStudent != null &&
+                      _selectedStudent!['student_id'].toString() ==
+                          s['student_id'].toString();
                   return InkWell(
                     onTap: () => setState(() => _selectedStudent = s),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      decoration: BoxDecoration(color: isSelected ? AppColors.primary.withOpacity(0.08) : Colors.transparent),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.primary.withOpacity(0.08)
+                              : Colors.transparent),
                       child: Row(
                         children: [
-                          CircleAvatar(radius: 16, backgroundColor: isSelected ? AppColors.primary : AppColors.border, child: Text((s['student_name'] ?? 'S').toString().substring(0, 1).toUpperCase(), style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: isSelected ? Colors.white : AppColors.textSecondary))),
+                          CircleAvatar(
+                              radius: 16,
+                              backgroundColor: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.border,
+                              child: Text(
+                                  (s['student_name'] ?? 'S')
+                                      .toString()
+                                      .substring(0, 1)
+                                      .toUpperCase(),
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                      color: isSelected
+                                          ? Colors.white
+                                          : AppColors.textSecondary))),
                           const SizedBox(width: 10),
                           Expanded(
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text(s['student_name']?.toString() ?? '', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.textPrimary), maxLines: 1, overflow: TextOverflow.ellipsis),
-                              Text('ID: ${s['student_id']} • ${s['course'] ?? ''} ${s['section'] ?? ''}', style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-                            ]),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(s['student_name']?.toString() ?? '',
+                                      style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.textPrimary),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis),
+                                  Text(
+                                      'ID: ${s['student_id']} • ${s['course'] ?? ''} ${s['section'] ?? ''}',
+                                      style: const TextStyle(
+                                          fontSize: 11,
+                                          color: AppColors.textSecondary)),
+                                ]),
                           ),
-                          if (isSelected) const Icon(Icons.check_circle, color: AppColors.primary, size: 18),
+                          if (isSelected)
+                            const Icon(Icons.check_circle,
+                                color: AppColors.primary, size: 18),
                         ],
                       ),
                     ),
@@ -298,13 +414,27 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
     final s = _selectedStudent!;
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.06), borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.primary.withOpacity(0.2))),
+      decoration: BoxDecoration(
+          color: AppColors.primary.withOpacity(0.06),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.primary.withOpacity(0.2))),
       child: Row(
         children: [
           const Icon(Icons.person, color: AppColors.primary, size: 18),
           const SizedBox(width: 8),
-          Expanded(child: Text('${s['student_id']} - ${s['student_name']}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.primary))),
-          InkWell(onTap: () => setState(() { _selectedStudent = null; _reportData = null; }), child: const Icon(Icons.close, size: 16, color: AppColors.textMuted)),
+          Expanded(
+              child: Text('${s['student_id']} - ${s['student_name']}',
+                  style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.primary))),
+          InkWell(
+              onTap: () => setState(() {
+                    _selectedStudent = null;
+                    _reportData = null;
+                  }),
+              child: const Icon(Icons.close,
+                  size: 16, color: AppColors.textMuted)),
         ],
       ),
     );
@@ -320,23 +450,41 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
         // Student header
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.borderLight)),
+          decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.borderLight)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('STUDENT PARTICULARS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.textSecondary, letterSpacing: 0.5)),
+              const Text('STUDENT PARTICULARS',
+                  style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textSecondary,
+                      letterSpacing: 0.5)),
               const SizedBox(height: 10),
               _infoRow('Name', student.studentName),
               _infoRow('ID', student.studentId),
               _infoRow('Course', student.course ?? '-'),
               _infoRow('Section', student.section ?? '-'),
-              _infoRow('Branch',(student.branchName != null && student.branchName!.trim().isNotEmpty) ? student. branchName! : (student.campus != null && student.campus!.trim().isNotEmpty) ? student.campus! : '-',),
+              _infoRow(
+                'Branch',
+                (student.branchName != null &&
+                        student.branchName!.trim().isNotEmpty)
+                    ? student.branchName!
+                    : (student.campus != null &&
+                            student.campus!.trim().isNotEmpty)
+                        ? student.campus!
+                        : '-',
+              ),
             ],
           ),
         ),
         const SizedBox(height: 16),
         // Consolidated marks per category
-        ...grouped.entries.map((entry) => _buildCategoryCard(data, entry.key, entry.value)),
+        ...grouped.entries
+            .map((entry) => _buildCategoryCard(data, entry.key, entry.value)),
       ],
     );
   }
@@ -407,20 +555,25 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                   child: Table(
                     columnWidths: columnWidths,
                     border: TableBorder(
-                      horizontalInside: BorderSide(color: AppColors.borderLight, width: 0.8),
-                      verticalInside: BorderSide(color: AppColors.borderLight.withOpacity(0.5), width: 0.5),
+                      horizontalInside:
+                          BorderSide(color: AppColors.borderLight, width: 0.8),
+                      verticalInside: BorderSide(
+                          color: AppColors.borderLight.withOpacity(0.5),
+                          width: 0.5),
                     ),
                     defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                     children: [
                       // Header row
                       TableRow(
-                        decoration: const BoxDecoration(color: Color(0xFF334155)),
+                        decoration:
+                            const BoxDecoration(color: Color(0xFF334155)),
                         children: [
                           _headerCell('S.No'),
                           _headerCell('Date'),
                           _headerCell('Exam', alignLeft: true),
                           if (showSubjectCols)
-                            ...visibleSubjects.map((k) => _headerCell(_subjectLabels[k]!)),
+                            ...visibleSubjects
+                                .map((k) => _headerCell(_subjectLabels[k]!)),
                           _headerCell('Total'),
                         ],
                       ),
@@ -428,7 +581,9 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                       ...rows.asMap().entries.map((e) {
                         final rowIndex = e.key;
                         final r = e.value;
-                        final bg = rowIndex.isEven ? Colors.white : const Color(0xFFF8FAFC);
+                        final bg = rowIndex.isEven
+                            ? Colors.white
+                            : const Color(0xFFF8FAFC);
                         return TableRow(
                           decoration: BoxDecoration(color: bg),
                           children: [
@@ -441,7 +596,8 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                               maxLines: 2,
                             ),
                             if (showSubjectCols)
-                              ...visibleSubjects.map((k) => _dataCell(r.getSubjectDisplay(k))),
+                              ...visibleSubjects.map(
+                                  (k) => _dataCell(r.getSubjectDisplay(k))),
                             _dataCell(r.netTot?.toString() ?? 'AB', bold: true),
                           ],
                         );
@@ -449,7 +605,8 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
                       // Average row (PDF logic: avg / max)
                       if (rows.isNotEmpty)
                         TableRow(
-                          decoration: const BoxDecoration(color: Color(0xFFE2E8F0)),
+                          decoration:
+                              const BoxDecoration(color: Color(0xFFE2E8F0)),
                           children: [
                             _dataCell('Avg', bold: true, fontSize: 11),
                             _dataCell(''),
@@ -523,9 +680,19 @@ class _IndividualStudentReportScreenState extends State<IndividualStudentReportS
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
         children: [
-          SizedBox(width: 90, child: Text(label, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary))),
-          const Text(': ', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
-          Expanded(child: Text(value, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary))),
+          SizedBox(
+              width: 90,
+              child: Text(label,
+                  style: const TextStyle(
+                      fontSize: 12, color: AppColors.textSecondary))),
+          const Text(': ',
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+          Expanded(
+              child: Text(value,
+                  style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary))),
         ],
       ),
     );

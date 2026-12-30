@@ -216,8 +216,7 @@ class DashboardScreen extends StatelessWidget {
             color: AppColors.primary,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const StudentListScreen()),
+              MaterialPageRoute(builder: (_) => const StudentListScreen()),
             ),
           ),
           MenuItemModel(
@@ -228,8 +227,7 @@ class DashboardScreen extends StatelessWidget {
             color: AppColors.fanta,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const BiometricReportScreen()),
+              MaterialPageRoute(builder: (_) => const BiometricReportScreen()),
             ),
           ),
           MenuItemModel(
@@ -240,8 +238,7 @@ class DashboardScreen extends StatelessWidget {
             color: AppColors.primary,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const ExaminationLogScreen()),
+              MaterialPageRoute(builder: (_) => const ExaminationLogScreen()),
             ),
           ),
           MenuItemModel(
@@ -252,8 +249,7 @@ class DashboardScreen extends StatelessWidget {
             color: AppColors.fanta,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const AttendanceReportScreen()),
+              MaterialPageRoute(builder: (_) => const AttendanceReportScreen()),
             ),
           ),
           MenuItemModel(
@@ -288,8 +284,7 @@ class DashboardScreen extends StatelessWidget {
             color: AppColors.primary,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const ChairmanReportScreen()),
+              MaterialPageRoute(builder: (_) => const ChairmanReportScreen()),
             ),
           ),
           MenuItemModel(
@@ -301,7 +296,7 @@ class DashboardScreen extends StatelessWidget {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (_) =>  const StaffLeaveScreen(isApprovalMode: true)),
+                  builder: (_) => const StaffLeaveScreen(isApprovalMode: true)),
             ),
           ),
         ];
@@ -315,8 +310,7 @@ class DashboardScreen extends StatelessWidget {
             color: AppColors.primary,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                  builder: (_) => const BiometricReportScreen()),
+              MaterialPageRoute(builder: (_) => const BiometricReportScreen()),
             ),
           ),
           MenuItemModel(
@@ -356,8 +350,7 @@ class DashboardScreen extends StatelessWidget {
           color: AppColors.primary,
           onTap: () => Navigator.push(
             context,
-            MaterialPageRoute(
-                builder: (_) => const StaffProfileScreen()),
+            MaterialPageRoute(builder: (_) => const StaffProfileScreen()),
           ),
         ),
         MenuItemModel(
@@ -492,7 +485,9 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                   // Branch Switch Quick Action
-                  if (isBranchAdmin || (user?.branchIds != null && user!.branchIds!.isNotEmpty)) ...[
+                  if (isBranchAdmin ||
+                      (user?.branchIds != null &&
+                          user!.branchIds!.isNotEmpty)) ...[
                     IconButton(
                       tooltip: 'Switch Branch',
                       onPressed: () => Navigator.push(

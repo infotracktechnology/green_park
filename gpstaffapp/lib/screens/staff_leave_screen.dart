@@ -223,10 +223,9 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
         ? existingLeave.leaveType
         : leaveTypes.first;
 
-    String selectedSession =
-        isEdit && sessions.contains(existingLeave.session)
-            ? existingLeave.session
-            : sessions.first;
+    String selectedSession = isEdit && sessions.contains(existingLeave.session)
+        ? existingLeave.session
+        : sessions.first;
 
     DateTime fromDate = isEdit && existingLeave.fromDate != null
         ? DateTime.tryParse(existingLeave.fromDate!) ?? DateTime.now()
@@ -287,7 +286,9 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
                   Row(
                     children: [
                       Icon(
-                        isEdit ? Icons.edit_note_outlined : Icons.event_note_outlined,
+                        isEdit
+                            ? Icons.edit_note_outlined
+                            : Icons.event_note_outlined,
                         color: AppColors.primary,
                         size: 24,
                       ),
@@ -449,8 +450,7 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
                                         size: 16, color: AppColors.primary),
                                     const SizedBox(width: 8),
                                     Text(
-                                      DateFormat('dd MMM yyyy')
-                                          .format(toDate),
+                                      DateFormat('dd MMM yyyy').format(toDate),
                                       style: const TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w600),
@@ -588,8 +588,8 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                            const BorderSide(color: AppColors.primary, width: 1.5),
+                        borderSide: const BorderSide(
+                            color: AppColors.primary, width: 1.5),
                       ),
                     ),
                   ),
@@ -619,10 +619,13 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
                           reason: reasonController.text.trim(),
                         );
                       },
-                      icon: Icon(isEdit ? Icons.save_outlined : Icons.send_rounded,
+                      icon: Icon(
+                          isEdit ? Icons.save_outlined : Icons.send_rounded,
                           size: 18),
                       label: Text(
-                        isEdit ? 'Update Leave Request' : 'Submit Leave Application',
+                        isEdit
+                            ? 'Update Leave Request'
+                            : 'Submit Leave Application',
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       style: ElevatedButton.styleFrom(
@@ -667,8 +670,8 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
             const SizedBox(height: 4),
             Text(
               'Dates: ${leave.fromDateFormatted} to ${leave.toDateFormatted} (${leave.session})',
-              style: const TextStyle(
-                  fontSize: 12, color: AppColors.textSecondary),
+              style:
+                  const TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 8),
             Text(
@@ -931,7 +934,8 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
-                  children: ['All', 'Pending', 'Approved', 'Rejected'].map((status) {
+                  children:
+                      ['All', 'Pending', 'Approved', 'Rejected'].map((status) {
                     final isSelected = _selectedStatus == status;
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
@@ -946,7 +950,9 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
                         labelStyle: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: isSelected ? Colors.white : AppColors.textSecondary,
+                          color: isSelected
+                              ? Colors.white
+                              : AppColors.textSecondary,
                         ),
                         backgroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
@@ -1042,9 +1048,7 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isPending
-              ? Colors.amber.shade300
-              : AppColors.borderLight,
+          color: isPending ? Colors.amber.shade300 : AppColors.borderLight,
         ),
         boxShadow: [
           BoxShadow(
@@ -1146,8 +1150,7 @@ class _StaffLeaveScreenState extends State<StaffLeaveScreen> {
                 const SizedBox(width: 8),
               ],
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: AppColors.fanta.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(6),

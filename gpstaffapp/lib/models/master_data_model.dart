@@ -79,7 +79,8 @@ class MasterDataModel {
 
     List<String> sectionsList = [];
     if (json['section'] is List) {
-      sectionsList = (json['section'] as List).map((e) => e.toString()).toList();
+      sectionsList =
+          (json['section'] as List).map((e) => e.toString()).toList();
     } else if (json['sections'] is List) {
       sectionsList =
           (json['sections'] as List).map((e) => e.toString()).toList();

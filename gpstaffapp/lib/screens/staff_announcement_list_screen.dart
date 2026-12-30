@@ -55,8 +55,8 @@ class _StaffAnnouncementListScreenState
           _announcements = list is List
               ? list
                   .whereType<Map>()
-                  .map((e) =>
-                      StaffAnnouncementModel.fromJson(Map<String, dynamic>.from(e)))
+                  .map((e) => StaffAnnouncementModel.fromJson(
+                      Map<String, dynamic>.from(e)))
                   .toList()
               : [];
         });
@@ -222,7 +222,8 @@ class _StaffAnnouncementListScreenState
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            const Icon(Icons.download_outlined, size: 16, color: AppColors.fanta),
+            const Icon(Icons.download_outlined,
+                size: 16, color: AppColors.fanta),
           ],
         ),
       ),

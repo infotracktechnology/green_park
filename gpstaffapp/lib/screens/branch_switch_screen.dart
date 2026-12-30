@@ -202,8 +202,7 @@ class _BranchSwitchScreenState extends State<BranchSwitchScreen> {
                             final isCurrent = _activeBranchId != null &&
                                 _activeBranchId.toString() ==
                                     branch.id.toString();
-                            final isSwitching =
-                                _switchingBranchId == branch.id;
+                            final isSwitching = _switchingBranchId == branch.id;
 
                             return Container(
                               margin: const EdgeInsets.only(bottom: 12),

@@ -414,7 +414,8 @@ class _ExaminationLogScreenState extends State<ExaminationLogScreen> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: _loading || _selectedExam == null ? null : _fetchReport,
+                onPressed:
+                    _loading || _selectedExam == null ? null : _fetchReport,
                 icon: const Icon(Icons.analytics_outlined, size: 18),
                 label: const Text('View Exam Log Report'),
                 style: ElevatedButton.styleFrom(
@@ -607,8 +608,7 @@ class _ExaminationLogScreenState extends State<ExaminationLogScreen> {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.timer_outlined,
-                      color: Colors.white, size: 18),
+                  Icon(Icons.timer_outlined, color: Colors.white, size: 18),
                   SizedBox(width: 8),
                   Expanded(
                     child: Text(

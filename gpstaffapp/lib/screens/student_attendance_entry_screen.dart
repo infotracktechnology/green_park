@@ -19,7 +19,8 @@ class _StudentAttendanceEntryScreenState
     extends State<StudentAttendanceEntryScreen> {
   DateTime _selectedDate = DateTime.now();
   String _selectedSection = '';
-  String _selectedTiming = 'Morning,Afternoon'; // 'Morning', 'Afternoon', 'Morning,Afternoon'
+  String _selectedTiming =
+      'Morning,Afternoon'; // 'Morning', 'Afternoon', 'Morning,Afternoon'
   dynamic _branchId;
   String? _academicYear;
 
@@ -288,10 +289,8 @@ class _StudentAttendanceEntryScreenState
     final hasMorning = _selectedTiming.contains('Morning');
     final hasAfternoon = _selectedTiming.contains('Afternoon');
 
-    int morningPresent =
-        _students.where((s) => s.morningStatus == 'P').length;
-    int morningAbsent =
-        _students.where((s) => s.morningStatus == 'A').length;
+    int morningPresent = _students.where((s) => s.morningStatus == 'P').length;
+    int morningAbsent = _students.where((s) => s.morningStatus == 'A').length;
     int afternoonPresent =
         _students.where((s) => s.afternoonStatus == 'P').length;
     int afternoonAbsent =
@@ -367,7 +366,8 @@ class _StudentAttendanceEntryScreenState
                     hintText: 'Search by student name or ID...',
                     hintStyle:
                         TextStyle(fontSize: 12, color: AppColors.textMuted),
-                    prefixIcon: Icon(Icons.search, size: 20, color: AppColors.textMuted),
+                    prefixIcon: Icon(Icons.search,
+                        size: 20, color: AppColors.textMuted),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.symmetric(vertical: 12),
                   ),
@@ -381,9 +381,7 @@ class _StudentAttendanceEntryScreenState
           ),
         ],
       ),
-      bottomNavigationBar: _students.isNotEmpty
-          ? _buildBottomSaveBar()
-          : null,
+      bottomNavigationBar: _students.isNotEmpty ? _buildBottomSaveBar() : null,
     );
   }
 
@@ -793,8 +791,7 @@ class _StudentAttendanceEntryScreenState
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.people_outline,
-                  size: 48, color: AppColors.textMuted),
+              Icon(Icons.people_outline, size: 48, color: AppColors.textMuted),
               SizedBox(height: 10),
               Text(
                 'No students found in this section',

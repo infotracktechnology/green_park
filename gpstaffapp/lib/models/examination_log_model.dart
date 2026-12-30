@@ -19,16 +19,13 @@ class ExamLogStatsModel {
     return ExamLogStatsModel(
       totalEligible:
           int.tryParse(json['total_eligible']?.toString() ?? '0') ?? 0,
-      totalOnline:
-          int.tryParse(json['total_online']?.toString() ?? '0') ?? 0,
-      totalWriting:
-          int.tryParse(json['total_writing']?.toString() ?? '0') ?? 0,
+      totalOnline: int.tryParse(json['total_online']?.toString() ?? '0') ?? 0,
+      totalWriting: int.tryParse(json['total_writing']?.toString() ?? '0') ?? 0,
       totalFinished:
           int.tryParse(json['total_finished']?.toString() ?? '0') ?? 0,
       totalNotFinished:
           int.tryParse(json['total_not_finished']?.toString() ?? '0') ?? 0,
-      totalAbsent:
-          int.tryParse(json['total_absent']?.toString() ?? '0') ?? 0,
+      totalAbsent: int.tryParse(json['total_absent']?.toString() ?? '0') ?? 0,
     );
   }
 }

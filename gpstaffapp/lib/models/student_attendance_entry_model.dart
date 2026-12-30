@@ -78,7 +78,10 @@ class StudentAttendanceEntryResponse {
   factory StudentAttendanceEntryResponse.fromJson(Map<String, dynamic> json) {
     List<String> parseStringList(dynamic list) {
       if (list is List) {
-        return list.map((e) => e.toString().trim()).where((e) => e.isNotEmpty).toList();
+        return list
+            .map((e) => e.toString().trim())
+            .where((e) => e.isNotEmpty)
+            .toList();
       }
       return [];
     }

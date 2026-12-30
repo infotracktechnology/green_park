@@ -16,6 +16,7 @@ class ChairmanVideoModel {
   final String? endAt;
   final String? createdAt;
   final String? updatedAt;
+  final int seenCount;
 
   ChairmanVideoModel({
     required this.id,
@@ -35,6 +36,7 @@ class ChairmanVideoModel {
     this.endAt,
     this.createdAt,
     this.updatedAt,
+    this.seenCount = 0,
   });
 
   factory ChairmanVideoModel.fromJson(Map<String, dynamic> json) {
@@ -56,6 +58,7 @@ class ChairmanVideoModel {
       endAt: json['end_at']?.toString(),
       createdAt: json['created_at']?.toString(),
       updatedAt: json['updated_at']?.toString(),
+      seenCount: int.tryParse(json['seen_count']?.toString() ?? '') ?? 0,
     );
   }
 

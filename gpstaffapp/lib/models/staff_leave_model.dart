@@ -26,14 +26,11 @@ class StaffLeaveResponseModel {
           : null,
       summary: StaffLeaveSummaryModel.fromJson(
           json['summary'] is Map<String, dynamic> ? json['summary'] : {}),
-      leaveTypes: (json['leave_types'] as List?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          [],
-      sessions: (json['sessions'] as List?)
-              ?.map((e) => e.toString())
-              .toList() ??
-          [],
+      leaveTypes:
+          (json['leave_types'] as List?)?.map((e) => e.toString()).toList() ??
+              [],
+      sessions:
+          (json['sessions'] as List?)?.map((e) => e.toString()).toList() ?? [],
       leaves: (json['leaves'] as List?)
               ?.map((e) => StaffLeaveModel.fromJson(e as Map<String, dynamic>))
               .toList() ??

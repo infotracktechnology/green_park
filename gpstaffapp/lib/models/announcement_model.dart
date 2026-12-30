@@ -19,6 +19,7 @@ class AnnouncementModel {
   final List<String> attachments;
   final String? createdAt;
   final String? updatedAt;
+  final int seenCount;
 
   AnnouncementModel({
     required this.id,
@@ -39,6 +40,7 @@ class AnnouncementModel {
     this.attachments = const [],
     this.createdAt,
     this.updatedAt,
+    this.seenCount = 0,
   });
 
   factory AnnouncementModel.fromJson(Map<String, dynamic> json) {
@@ -87,6 +89,7 @@ class AnnouncementModel {
       attachments: parsedAttachments,
       createdAt: json['created_at']?.toString(),
       updatedAt: json['updated_at']?.toString(),
+      seenCount: int.tryParse(json['seen_count']?.toString() ?? '') ?? 0,
     );
   }
 

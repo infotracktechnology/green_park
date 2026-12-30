@@ -21,11 +21,38 @@ class AnnouncementController extends Controller
     public function index(Request $request)
     {
         $announcements = Announcement::where('academic_year', $this->academic_year)
-            ->when(auth()->user()->branch, fn($q) => $q->where('branch', 'like', '%' . auth()->user()->branch . '%'))
-            ->when($request->coaching_type, fn($q) => $q->where('coaching_type', 'like', '%' . $request->coaching_type . '%'))
-            ->latest()->get();
+            ->when(auth()->user()->branch, fn($q) => $q->where('branch', 'like', '%' . auth()->user()->branch . '%'))->when($request->coaching_type, fn($q) => $q->where('coaching_type', 'like', '%' . $request->coaching_type . '%'))->latest()->get();
 
         if ($request->wantsJson()) {
+            $ids = $announcements->pluck('id');
+            $seenByAnnouncement = [];
+
+            if ($ids->isNotEmpty()) {
+                $actions = [];
+                foreach ($ids as $id) {
+                    $actions[] = 'Seen Announcements - ' . $id;
+                    $actions[] = 'Seen Announcements -' . $id;
+                }
+
+                $logs = StudentLog::where('student_log.module', 'Announcements')
+                    ->whereIn('student_log.action', $actions)
+                    ->join('student', 'student.student_id', '=', 'student_log.student_id')
+                    ->select('student_log.action', 'student_log.student_id')
+                    ->get();
+
+                foreach ($logs as $log) {
+                    if (preg_match('/(\d+)$/', trim($log->action), $matches)) {
+                        $aid = (int) $matches[1];
+                        $seenByAnnouncement[$aid][$log->student_id] = true; // unique students
+                    }
+                }
+            }
+
+            $announcements->transform(function ($announcement) use ($seenByAnnouncement) {
+                $announcement->seen_count = count($seenByAnnouncement[$announcement->id] ?? []);
+                return $announcement;
+            });
+
             return response()->json(['status' => true, 'announcements' => $announcements], 200);
         }
 
@@ -233,10 +260,10 @@ class AnnouncementController extends Controller
                     }
 
                     StudentLog::where('module', 'Announcements')->where(function ($query) use ($announcementId) {
-                            $query->where('action', 'Seen Announcements - ' . $announcementId)
-                                ->orWhere('action', 'Seen Announcements -' . $announcementId)
-                                ->orWhere('action', 'Downloaded Announcements - ' . $announcementId);
-                        })
+                        $query->where('action', 'Seen Announcements - ' . $announcementId)
+                            ->orWhere('action', 'Seen Announcements -' . $announcementId)
+                            ->orWhere('action', 'Downloaded Announcements - ' . $announcementId);
+                    })
                         ->delete();
 
                     $announcement->delete();

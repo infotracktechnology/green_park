@@ -101,7 +101,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
         });
       } else {
         setState(() {
-          _errorMessage = response.data['message'] ?? 'No results found for this test.';
+          _errorMessage =
+              response.data['message'] ?? 'No results found for this test.';
         });
       }
     } catch (e) {
@@ -152,7 +153,9 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
 
     return _reportData!.results.where((student) {
       final matchesSearch = _searchQuery.isEmpty ||
-          student.studentName.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+          student.studentName
+              .toLowerCase()
+              .contains(_searchQuery.toLowerCase()) ||
           student.studentId.toLowerCase().contains(_searchQuery.toLowerCase());
 
       final matchesCampus = _selectedCampus == null ||
@@ -163,7 +166,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
       final matchesSection = _selectedSection == null ||
           _selectedSection == 'All' ||
           (student.section != null &&
-              student.section!.toLowerCase() == _selectedSection!.toLowerCase());
+              student.section!.toLowerCase() ==
+                  _selectedSection!.toLowerCase());
 
       return matchesSearch && matchesCampus && matchesSection;
     }).toList();
@@ -224,7 +228,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
         ],
       ),
       body: _loadingTests
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? const Center(
+              child: CircularProgressIndicator(color: AppColors.primary))
           : RefreshIndicator(
               color: AppColors.primary,
               onRefresh: () async {
@@ -240,7 +245,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                   if (_loadingReport)
                     const Expanded(
                       child: Center(
-                        child: CircularProgressIndicator(color: AppColors.primary),
+                        child:
+                            CircularProgressIndicator(color: AppColors.primary),
                       ),
                     )
                   else if (_errorMessage != null)
@@ -307,7 +313,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                   else
                     Expanded(
                       child: ListView(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
                         children: [
                           _buildSummaryStatsBar(),
                           const SizedBox(height: 12),
@@ -315,7 +322,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                           const SizedBox(height: 12),
                           _buildResultsHeader(),
                           const SizedBox(height: 8),
-                          ..._filteredResults.map((res) => _buildStudentResultCard(res)),
+                          ..._filteredResults
+                              .map((res) => _buildStudentResultCard(res)),
                           const SizedBox(height: 32),
                         ],
                       ),
@@ -363,8 +371,10 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
               child: DropdownButton<String>(
                 isExpanded: true,
                 value: _selectedTest,
-                hint: const Text('Choose a test', style: TextStyle(fontSize: 14)),
-                icon: const Icon(Icons.arrow_drop_down, color: AppColors.primary),
+                hint:
+                    const Text('Choose a test', style: TextStyle(fontSize: 14)),
+                icon:
+                    const Icon(Icons.arrow_drop_down, color: AppColors.primary),
                 items: _tests.map((test) {
                   return DropdownMenuItem<String>(
                     value: test,
@@ -397,10 +407,12 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
     if (_reportData == null) return const SizedBox.shrink();
 
     final totalStudents = _reportData!.results.length;
-    final topMark = _reportData!.results.isNotEmpty ? _reportData!.results.first.mark : 0;
+    final topMark =
+        _reportData!.results.isNotEmpty ? _reportData!.results.first.mark : 0;
     final maxMarks = _reportData!.totalMarks;
     final avgMark = totalStudents > 0
-        ? (_reportData!.results.map((e) => e.mark).reduce((a, b) => a + b) / totalStudents)
+        ? (_reportData!.results.map((e) => e.mark).reduce((a, b) => a + b) /
+                totalStudents)
             .toStringAsFixed(1)
         : '0';
 
@@ -464,7 +476,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
             const Divider(height: 20),
             Row(
               children: [
-                const Icon(Icons.menu_book, size: 15, color: AppColors.textSecondary),
+                const Icon(Icons.menu_book,
+                    size: 15, color: AppColors.textSecondary),
                 const SizedBox(width: 6),
                 const Text(
                   'Subjects: ',
@@ -481,7 +494,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                       children: _reportData!.subjects.map((sub) {
                         return Container(
                           margin: const EdgeInsets.only(right: 6),
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
                             color: AppColors.primary.withOpacity(0.08),
                             borderRadius: BorderRadius.circular(8),
@@ -553,8 +567,10 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: 'Search student name or ID...',
-              hintStyle: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
-              prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.primary),
+              hintStyle:
+                  const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+              prefixIcon:
+                  const Icon(Icons.search, size: 20, color: AppColors.primary),
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear, size: 18),
@@ -564,7 +580,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                       },
                     )
                   : null,
-              contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 0, horizontal: 12),
               filled: true,
               fillColor: AppColors.background,
               border: OutlineInputBorder(
@@ -587,7 +604,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                     onChanged: (val) => setState(() => _selectedCampus = val),
                   ),
                 ),
-              if (_availableCampuses.length > 2 && _availableSections.length > 2)
+              if (_availableCampuses.length > 2 &&
+                  _availableSections.length > 2)
                 const SizedBox(width: 8),
               if (_availableSections.length > 2)
                 Expanded(
@@ -685,11 +703,13 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
               onTap: _generatingPdf ? null : _exportPdf,
               borderRadius: BorderRadius.circular(8),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withOpacity(0.08),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppColors.primary.withOpacity(0.25)),
+                  border:
+                      Border.all(color: AppColors.primary.withOpacity(0.25)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -741,7 +761,9 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: student.sNo <= 3 ? rankColor.withOpacity(0.5) : AppColors.borderLight,
+          color: student.sNo <= 3
+              ? rankColor.withOpacity(0.5)
+              : AppColors.borderLight,
           width: student.sNo <= 3 ? 1.5 : 1,
         ),
         boxShadow: [
@@ -811,7 +833,8 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
               spacing: 6,
               runSpacing: 4,
               children: [
-                _buildInfoBadge('ID: ${student.studentId}', Colors.grey.shade700),
+                _buildInfoBadge(
+                    'ID: ${student.studentId}', Colors.grey.shade700),
                 if (student.campus != null && student.campus!.isNotEmpty)
                   _buildInfoBadge(student.campus!, AppColors.primary),
                 if (student.section != null && student.section!.isNotEmpty)
@@ -819,7 +842,9 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                 if (student.stmode != null && student.stmode!.isNotEmpty)
                   _buildInfoBadge(
                     student.stmode!,
-                    student.stmode == 'OMR' ? Colors.orange.shade800 : Colors.blue.shade700,
+                    student.stmode == 'OMR'
+                        ? Colors.orange.shade800
+                        : Colors.blue.shade700,
                   ),
                 if (student.gender != null && student.gender!.isNotEmpty)
                   _buildInfoBadge(student.gender!, Colors.grey.shade600),
@@ -867,14 +892,18 @@ class _ChairmanReportScreenState extends State<ChairmanReportScreen> {
                               ),
                             ),
                           ),
-                          _buildMetricBadge('R', '${subMark.right}', Colors.green),
+                          _buildMetricBadge(
+                              'R', '${subMark.right}', Colors.green),
                           const SizedBox(width: 6),
-                          _buildMetricBadge('W', '${subMark.wrong}', Colors.redAccent),
+                          _buildMetricBadge(
+                              'W', '${subMark.wrong}', Colors.redAccent),
                           const SizedBox(width: 6),
-                          _buildMetricBadge('L', '${subMark.left}', Colors.amber.shade800),
+                          _buildMetricBadge(
+                              'L', '${subMark.left}', Colors.amber.shade800),
                           const SizedBox(width: 8),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               borderRadius: BorderRadius.circular(6),

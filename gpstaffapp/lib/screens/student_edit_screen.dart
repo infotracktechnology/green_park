@@ -425,8 +425,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(b.name, overflow: TextOverflow.ellipsis),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedCampus = val),
+                  onChanged: (val) => setState(() => _selectedCampus = val),
                 ),
                 const SizedBox(height: 14),
                 _buildDropdownField<String>(
@@ -438,8 +437,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(c, overflow: TextOverflow.ellipsis),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedCourse = val),
+                  onChanged: (val) => setState(() => _selectedCourse = val),
                 ),
                 const SizedBox(height: 14),
                 _buildDropdownField<String>(
@@ -477,8 +475,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(a),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedAcNonac = val),
+                  onChanged: (val) => setState(() => _selectedAcNonac = val),
                 ),
                 const SizedBox(height: 14),
                 _buildTextField(
@@ -500,8 +497,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(g),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedGender = val),
+                  onChanged: (val) => setState(() => _selectedGender = val),
                 ),
                 const SizedBox(height: 14),
                 _buildDatePickerField(
@@ -541,8 +537,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(c),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedCommunity = val),
+                  onChanged: (val) => setState(() => _selectedCommunity = val),
                 ),
                 const SizedBox(height: 14),
                 _buildTextField(
@@ -559,8 +554,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(b),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedBloodGroup = val),
+                  onChanged: (val) => setState(() => _selectedBloodGroup = val),
                 ),
                 const SizedBox(height: 14),
                 _buildDropdownField<String>(
@@ -572,8 +566,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
                       child: Text(b, overflow: TextOverflow.ellipsis),
                     );
                   }).toList(),
-                  onChanged: (val) =>
-                      setState(() => _selectedBillType = val),
+                  onChanged: (val) => setState(() => _selectedBillType = val),
                 ),
                 const SizedBox(height: 14),
                 _buildTextField(
@@ -596,7 +589,8 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
               const SizedBox(height: 20),
 
               // Section 2: Contact & Phone Numbers
-              _buildSectionHeader('Contact & Phone Numbers', Icons.phone_outlined),
+              _buildSectionHeader(
+                  'Contact & Phone Numbers', Icons.phone_outlined),
               _buildCardContainer([
                 _buildTextField(
                   label: 'Student WhatsApp No / Phone 1',
@@ -709,8 +703,7 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
           keyboardType: keyboardType,
           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           decoration: InputDecoration(
-            prefixIcon:
-                prefixIcon != null ? Icon(prefixIcon, size: 16) : null,
+            prefixIcon: prefixIcon != null ? Icon(prefixIcon, size: 16) : null,
             filled: true,
             fillColor:
                 isFieldReadOnly ? Colors.grey.shade100 : AppColors.background,
@@ -750,9 +743,8 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           decoration: InputDecoration(
             filled: true,
-            fillColor: widget.isReadOnly
-                ? Colors.grey.shade100
-                : AppColors.background,
+            fillColor:
+                widget.isReadOnly ? Colors.grey.shade100 : AppColors.background,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             suffixIcon: IconButton(
@@ -802,9 +794,8 @@ class _StudentEditScreenState extends State<StudentEditScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-            color: widget.isReadOnly
-                ? Colors.grey.shade100
-                : AppColors.background,
+            color:
+                widget.isReadOnly ? Colors.grey.shade100 : AppColors.background,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: AppColors.border),
           ),

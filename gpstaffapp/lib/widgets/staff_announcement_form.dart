@@ -360,8 +360,7 @@ class _StaffAnnouncementFormState extends State<StaffAnnouncementForm> {
                 },
                 child: const Text('OK',
                     style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary)),
+                        fontWeight: FontWeight.bold, color: AppColors.primary)),
               ),
             ],
           ),
@@ -493,8 +492,7 @@ class _StaffAnnouncementFormState extends State<StaffAnnouncementForm> {
               color: AppColors.textPrimary,
             ),
           ),
-          const Icon(Icons.lock_outline,
-              size: 18, color: AppColors.textMuted),
+          const Icon(Icons.lock_outline, size: 18, color: AppColors.textMuted),
         ],
       ),
     );
@@ -504,8 +502,8 @@ class _StaffAnnouncementFormState extends State<StaffAnnouncementForm> {
     return Row(
       children: [
         Expanded(
-          child: _userTypeButton(
-              'GROUP', 'Group Broadcast', Icons.people_outline),
+          child:
+              _userTypeButton('GROUP', 'Group Broadcast', Icons.people_outline),
         ),
         const SizedBox(width: 10),
         Expanded(
@@ -677,8 +675,8 @@ class _StaffAnnouncementFormState extends State<StaffAnnouncementForm> {
                 ),
                 Text(
                   subtitle,
-                  style: const TextStyle(
-                      fontSize: 10, color: AppColors.textMuted),
+                  style:
+                      const TextStyle(fontSize: 10, color: AppColors.textMuted),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

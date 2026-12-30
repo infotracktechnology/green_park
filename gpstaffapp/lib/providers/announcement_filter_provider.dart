@@ -189,7 +189,11 @@ class AnnouncementFilterProvider with ChangeNotifier {
       if (secVal.isEmpty || secVal.toLowerCase() == 'all') {
         _sections = [];
       } else {
-        _sections = secVal.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+        _sections = secVal
+            .split(',')
+            .map((s) => s.trim())
+            .where((s) => s.isNotEmpty)
+            .toList();
       }
     } else {
       _section = '';

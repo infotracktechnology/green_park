@@ -51,7 +51,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
         _branches = filterProvider.master?.branches ?? [];
         if (_branches.isNotEmpty) {
           if (currentBranch != null &&
-              _branches.any((b) => b.id.toString() == currentBranch.toString())) {
+              _branches
+                  .any((b) => b.id.toString() == currentBranch.toString())) {
             _selectedBranchId = currentBranch.toString();
           } else {
             _selectedBranchId = _branches.first.id.toString();
@@ -147,10 +148,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
     }
   }
 
-  int get _totalBoys =>
-      _attendances.fold(0, (sum, item) => sum + item.boys);
-  int get _totalGirls =>
-      _attendances.fold(0, (sum, item) => sum + item.girls);
+  int get _totalBoys => _attendances.fold(0, (sum, item) => sum + item.boys);
+  int get _totalGirls => _attendances.fold(0, (sum, item) => sum + item.girls);
   int get _totalStudents =>
       _attendances.fold(0, (sum, item) => sum + item.total);
   int get _totalPresent =>
@@ -468,8 +467,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                     icon: Icons.groups_outlined,
                   ),
                 ),
-                Container(
-                    width: 1, height: 44, color: AppColors.borderLight),
+                Container(width: 1, height: 44, color: AppColors.borderLight),
                 Expanded(
                   child: _buildSummaryMetric(
                     label: 'Present',
@@ -479,8 +477,7 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
                     icon: Icons.check_circle_outline,
                   ),
                 ),
-                Container(
-                    width: 1, height: 44, color: AppColors.borderLight),
+                Container(width: 1, height: 44, color: AppColors.borderLight),
                 Expanded(
                   child: _buildSummaryMetric(
                     label: 'Absent',
@@ -550,8 +547,8 @@ class _AttendanceReportScreenState extends State<AttendanceReportScreen> {
         onChanged: (val) => setState(() => _searchQuery = val),
         decoration: InputDecoration(
           hintText: 'Search section...',
-          prefixIcon:
-              const Icon(Icons.search, size: 18, color: AppColors.textSecondary),
+          prefixIcon: const Icon(Icons.search,
+              size: 18, color: AppColors.textSecondary),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
                   icon: const Icon(Icons.clear, size: 16),
