@@ -6,6 +6,20 @@
 <link rel="stylesheet" href="{{ asset('bundles/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css') }}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/confirmDate/confirmDate.css">
+<style>
+  #seenlog .table-responsive {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  #logTable thead th {
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 2;
+    box-shadow: inset 0 -1px 0 #dee2e6;
+  }
+</style>
 @endsection
 
 @section('main')
