@@ -24,32 +24,31 @@ class AnnouncementController extends Controller
             ->when(auth()->user()->branch, fn($q) => $q->where('branch', 'like', '%' . auth()->user()->branch . '%'))->when($request->coaching_type, fn($q) => $q->where('coaching_type', 'like', '%' . $request->coaching_type . '%'))->latest()->get();
 
         if ($request->wantsJson()) {
-            $ids = $announcements->pluck('id');
-            $seenByAnnouncement = [];
+            $ids = $announcements->pluck('id')->map(fn($id) => (int) $id)->all();
+            $seenCounts = [];
 
-            if ($ids->isNotEmpty()) {
-                $actions = [];
-                foreach ($ids as $id) {
-                    $actions[] = 'Seen Announcements - ' . $id;
-                    $actions[] = 'Seen Announcements -' . $id;
+            foreach (array_chunk($ids, 100) as $chunk) {
+                $selects = [];
+                $bindings = [];
+                foreach ($chunk as $id) {
+                    $alias = 'c_' . $id;
+                    $selects[] = "SUM(CASE WHEN student_log.action LIKE ? THEN 1 ELSE 0 END) as {$alias}";
+                    $bindings[] = '%' . $id . '%';
                 }
 
-                $logs = StudentLog::where('student_log.module', 'Announcements')
-                    ->whereIn('student_log.action', $actions)
+                $row = StudentLog::where('student_log.module', 'Announcements')
                     ->join('student', 'student.student_id', '=', 'student_log.student_id')
-                    ->select('student_log.action', 'student_log.student_id')
-                    ->get();
+                    ->selectRaw(implode(', ', $selects), $bindings)
+                    ->first();
 
-                foreach ($logs as $log) {
-                    if (preg_match('/(\d+)$/', trim($log->action), $matches)) {
-                        $aid = (int) $matches[1];
-                        $seenByAnnouncement[$aid][$log->student_id] = true; // unique students
-                    }
+                foreach ($chunk as $id) {
+                    $alias = 'c_' . $id;
+                    $seenCounts[$id] = (int) ($row->$alias ?? 0);
                 }
             }
 
-            $announcements->transform(function ($announcement) use ($seenByAnnouncement) {
-                $announcement->seen_count = count($seenByAnnouncement[$announcement->id] ?? []);
+            $announcements->transform(function ($announcement) use ($seenCounts) {
+                $announcement->seen_count = $seenCounts[$announcement->id] ?? 0;
                 return $announcement;
             });
 
@@ -58,6 +57,7 @@ class AnnouncementController extends Controller
 
         return view('announcement.index', compact('announcements'));
     }
+
 
     public function create()
     {
