@@ -259,24 +259,24 @@ class StudentController extends Controller
         $course = auth()->user()->course;
 
 
-            // 1. Fetch latest 5 exams from examsubjectreport
-            $exams = ExamSubjectReport::from('examsubjectreport as esr')
-                ->leftJoin('exam as b', 'b.name', '=', 'esr.subject')
-                ->where('esr.stuid', $sid)
-                ->where('b.publish', 'Yes')
-                ->select([
-                    'esr.exdate as exam_date',
-                    'esr.subject as name',
-                    'esr.testid as test_id',
-                    'esr.nettot as mark',
-                    'esr.totmark as total',
-                    'b.first_mark',
-                    'b.markrange_file'
-                ])
-                ->orderByRaw("STR_TO_DATE(esr.exdate, '%d-%m-%Y') DESC")
-                ->limit(5)
-                ->get()
-                ->map(function ($test) use ($batch, $type, $course) {
+        // 1. Fetch latest 5 exams from examsubjectreport
+        $exams = ExamSubjectReport::from('examsubjectreport as esr')
+            ->leftJoin('exam as b', 'b.name', '=', 'esr.subject')
+            ->where('esr.stuid', $sid)
+            ->where('b.publish', 'Yes')
+            ->select([
+                'esr.exdate as exam_date',
+                'esr.subject as name',
+                'esr.testid as test_id',
+                'esr.nettot as mark',
+                'esr.totmark as total',
+                'b.first_mark',
+                'b.markrange_file'
+            ])
+            ->orderByRaw("STR_TO_DATE(esr.exdate, '%d-%m-%Y') DESC")
+            ->limit(5)
+            ->get()
+            ->map(function ($test) use ($batch, $type, $course) {
 
                 // Decode markrange_file JSON
                 $markrangeData = $test->markrange_file;
@@ -305,7 +305,7 @@ class StudentController extends Controller
                 ];
             });
 
-            
+
         // 2. Category list
         $category = ExamSubjectReport::where('stuid', $sid)
             ->where('category', '!=', '')
@@ -351,43 +351,44 @@ class StudentController extends Controller
     }
 
     public function mark_subject(Request $request, $testid)
-        {
-            $sid = auth()->user()->student_id;
-            $exam = ExamSubjectReport::where('testid', $testid)->where('stuid', $sid)->first();
+    {
+        $sid = auth()->user()->student_id;
+        $exam = ExamSubjectReport::where('testid', $testid)->where('stuid', $sid)->first();
 
-            if (!$exam) {
-                return back()->with('error', 'Exam details not found.');
-            }
-            $subjects = collect();
-            $subjectColumns = ['BIOLOGY' => ['r'   => 'bio_r', 'w'   => 'bio_w', 'l'   => 'bio_l', 'tot' => 'bio_tot',],
-                'PHYSICS' => ['r'   => 'phy_r', 'w'   => 'phy_w', 'l'   => 'phy_l', 'tot' => 'phy_tot',],
-                'CHEMISTRY' => ['r'   => 'che_r', 'w'   => 'che_w', 'l'   => 'che_l', 'tot' => 'che_tot',],
-                'BOTANY' => [ 'r'   => 'bot_r', 'w'   => 'bot_w', 'l'   => 'bot_l', 'tot' => 'bot_tot',],
-                'ZOOLOGY' => ['r'   => 'zoo_r', 'w'   => 'zoo_w', 'l'   => 'zoo_l', 'tot' => 'zoo_tot',],
-            ];
-
-            foreach ($subjectColumns as $subject => $cols) {
-
-                $right = (int) $exam->{$cols['r']};
-                $wrong = (int) $exam->{$cols['w']};
-                $left  = (int) $exam->{$cols['l']};
-
-                $attempted = $right + $wrong + $left;
-
-                if ($attempted > 0) {
-                    $subjects->push((object) [
-                        'subject' => $subject,
-                        'r'       => $right,
-                        'w'       => $wrong,
-                        'l'       => $left,
-                        'tot'     => (int) $exam->{$cols['tot']},
-                        'total'   => $attempted * 4,
-                    ]);
-                }
-            }
-
-            return view('student.mark_subject', compact('subjects'));
+        if (!$exam) {
+            return back()->with('error', 'Exam details not found.');
         }
+        $subjects = collect();
+        $subjectColumns = [
+            'BIOLOGY' => ['r'   => 'bio_r', 'w'   => 'bio_w', 'l'   => 'bio_l', 'tot' => 'bio_tot',],
+            'PHYSICS' => ['r'   => 'phy_r', 'w'   => 'phy_w', 'l'   => 'phy_l', 'tot' => 'phy_tot',],
+            'CHEMISTRY' => ['r'   => 'che_r', 'w'   => 'che_w', 'l'   => 'che_l', 'tot' => 'che_tot',],
+            'BOTANY' => ['r'   => 'bot_r', 'w'   => 'bot_w', 'l'   => 'bot_l', 'tot' => 'bot_tot',],
+            'ZOOLOGY' => ['r'   => 'zoo_r', 'w'   => 'zoo_w', 'l'   => 'zoo_l', 'tot' => 'zoo_tot',],
+        ];
+
+        foreach ($subjectColumns as $subject => $cols) {
+
+            $right = (int) $exam->{$cols['r']};
+            $wrong = (int) $exam->{$cols['w']};
+            $left  = (int) $exam->{$cols['l']};
+
+            $attempted = $right + $wrong + $left;
+
+            if ($attempted > 0) {
+                $subjects->push((object) [
+                    'subject' => $subject,
+                    'r'       => $right,
+                    'w'       => $wrong,
+                    'l'       => $left,
+                    'tot'     => (int) $exam->{$cols['tot']},
+                    'total'   => $attempted * 4,
+                ]);
+            }
+        }
+
+        return view('student.mark_subject', compact('subjects'));
+    }
 
     function mark_download(Request $request, $name)
     {
@@ -498,12 +499,11 @@ class StudentController extends Controller
 
     public function GetLogActivity(Request $request)
     {
-        $logs = StudentLog::where('student_log.module', $request->module)
-            ->where('student_log.action', 'like', "%{$request->action}%")
+        $query = StudentLog::where('student_log.module', $request->module)
             ->join('student', 'student.student_id', '=', 'student_log.student_id')
-            ->select('student_name', 'student.student_id', 'section', 'student_log.created_at', 'action')
-            ->get();
-        return response()->json(['success' => true, 'logs' => $logs]);
+            ->select('student_name', 'student.student_id', 'section', 'student_log.created_at', 'action');
+        $query->whereRaw("CAST(TRIM(SUBSTRING_INDEX(student_log.action, '-', -1)) AS UNSIGNED) = ?", [(int) $request->action]);
+        return response()->json(['success' => true, 'logs' => $query->get()]);
     }
 
     public function StudentDownload(Request $request)
