@@ -509,6 +509,7 @@ class _ChairmanVideoListScreenState extends State<ChairmanVideoListScreen> {
                                             spacing: 6,
                                             runSpacing: 4,
                                             children: [
+                                              // User Type
                                               Container(
                                                 padding:
                                                     const EdgeInsets.symmetric(
@@ -529,6 +530,7 @@ class _ChairmanVideoListScreenState extends State<ChairmanVideoListScreen> {
                                                   ),
                                                 ),
                                               ),
+                                              // Course
                                               Container(
                                                 padding:
                                                     const EdgeInsets.symmetric(
@@ -549,42 +551,51 @@ class _ChairmanVideoListScreenState extends State<ChairmanVideoListScreen> {
                                                   ),
                                                 ),
                                               ),
+                                              // Seen Count
+                                              Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 3),
+                                                decoration: BoxDecoration(
+                                                  color: AppColors.primary
+                                                      .withOpacity(0.08),
+                                                  borderRadius:
+                                                      BorderRadius.circular(6),
+                                                ),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    const Icon(
+                                                      Icons.visibility_outlined,
+                                                      size: 11,
+                                                      color: AppColors.primary,
+                                                    ),
+                                                    const SizedBox(width: 3),
+                                                    Text(
+                                                      '${item.seenCount}',
+                                                      style: const TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color:
+                                                            AppColors.primary,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
                                             ],
                                           ),
                                         ),
                                         const SizedBox(width: 8),
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                              _formatDate(item.createdAt),
-                                              style: const TextStyle(
-                                                fontSize: 11,
-                                                color: AppColors.textMuted,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 4),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                const Icon(
-                                                  Icons.visibility_outlined,
-                                                  size: 12,
-                                                  color: AppColors.primary,
-                                                ),
-                                                const SizedBox(width: 3),
-                                                Text(
-                                                  '${item.seenCount}',
-                                                  style: const TextStyle(
-                                                    fontSize: 11,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: AppColors.primary,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
+                                        Text(
+                                          _formatDate(item.createdAt),
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            color: AppColors.textMuted,
+                                          ),
                                         ),
                                       ],
                                     ),

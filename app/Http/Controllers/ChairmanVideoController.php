@@ -23,34 +23,14 @@ class ChairmanVideoController extends Controller
             ->latest()->get();
 
         if ($request->wantsJson()) {
-            $ids = $chairmanvideos->pluck('id');
-            $seenByVideo = [];
+            $seenCounts = StudentLog::where('student_log.module', 'Chairman Video')
+                ->join('student', 'student.student_id', '=', 'student_log.student_id')
+                ->selectRaw("CAST(TRIM(SUBSTRING_INDEX(student_log.action, '-', -1)) AS UNSIGNED) as ref_id, COUNT(*) as total")
+                ->groupBy('ref_id')
+                ->having('ref_id', '>', 0)
+                ->pluck('total', 'ref_id');
 
-            if ($ids->isNotEmpty()) {
-                $actions = [];
-                foreach ($ids as $id) {
-                    $actions[] = 'Seen Chairman Video - ' . $id;
-                    $actions[] = 'Seen Chairman Video -' . $id;
-                }
-
-                $logs = StudentLog::where('student_log.module', 'Chairman Video')
-                    ->whereIn('student_log.action', $actions)
-                    ->join('student', 'student.student_id', '=', 'student_log.student_id')
-                    ->select('student_log.action', 'student_log.student_id')
-                    ->get();
-
-                foreach ($logs as $log) {
-                    if (preg_match('/(\d+)$/', trim($log->action), $matches)) {
-                        $vid = (int) $matches[1];
-                        $seenByVideo[$vid][$log->student_id] = true;
-                    }
-                }
-            }
-
-            $chairmanvideos->transform(function ($video) use ($seenByVideo) {
-                $video->seen_count = count($seenByVideo[$video->id] ?? []);
-                return $video;
-            });
+            $chairmanvideos->each(fn($v) => $v->seen_count = (int) ($seenCounts[$v->id] ?? 0));
 
             return response()->json(['status' => true, 'chairmanvideos' => $chairmanvideos], 200);
         }
