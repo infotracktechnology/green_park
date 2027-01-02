@@ -2210,8 +2210,8 @@ class ReportController extends Controller
                     if ($category === 'CUMULATIVE TEST') {
                         $subjectOrder = 0;
                     }
-                    $date = \Carbon\Carbon::createFromFormat('d-m-Y', $exam->exdate);
-                    return [($groupOrder * 100) + $subjectOrder, $date->timestamp];
+                    $date = $this->parseDate($exam->exdate ?? null);
+                    return [($groupOrder * 100) + $subjectOrder, $date?->timestamp ?? PHP_INT_MAX];
                 })
                 ->values();
 
